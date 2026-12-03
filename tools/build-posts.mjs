@@ -20,11 +20,12 @@ function post(path) {
   return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta };
 }
 
-// Every <YYYY-MM>/<file>.md in the repo.
+// Every convo/<YYYY-MM>/<file>.md in the repo.
+const CONVO = 'convo';
 function sessionFiles() {
-  return readdirSync('.', { withFileTypes: true })
+  return readdirSync(CONVO, { withFileTypes: true })
     .filter(d => d.isDirectory() && /^\d{4}-\d{2}$/.test(d.name))
-    .flatMap(d => readdirSync(d.name).filter(f => f.endsWith('.md')).map(f => `${d.name}/${f}`));
+    .flatMap(d => readdirSync(join(CONVO, d.name)).filter(f => f.endsWith('.md')).map(f => `${CONVO}/${d.name}/${f}`));
 }
 
 // A session's markdown with the frontmatter removed: just the turns.
