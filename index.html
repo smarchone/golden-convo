@@ -563,7 +563,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
     const res = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
     if (!res.ok) throw new Error(`no index.json, and the GitHub listing failed (${res.status})`);
     return (await res.json()).tree
-      .filter(x => x.type === 'blob' && /^\d{4}-\d{2}\/[^/]+\.md$/.test(x.path)).map(x => x.path);
+      .filter(x => x.type === 'blob' && /^convo\/\d{4}-\d{2}\/[^/]+\.md$/.test(x.path)).map(x => x.path);
   }
 
   async function load() {
