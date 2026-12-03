@@ -2,7 +2,7 @@
 schema: 1
 id: 2026-12-03-hermes-vs-claude-code-a-resident-agent-vs-a-summ
 title: "Hermes vs Claude Code: a resident agent vs a summoned power tool"
-why: Feeling the shape of a resident agent (Hermes) vs a summoned power tool (Claude Code) — memory, always-on, and where each actually fits
+why: Feeling the shape of a resident agent (Hermes) vs a summoned power tool (Claude Code) — memory, always-on, self-learning, and where each actually fits
 why_source: suggested
 harness: claude-code
 harness_version: 2.1.335
@@ -10,12 +10,12 @@ model: claude-opus-5-5
 session_id: 43b6bb44-e113-40de-9013-c884cb772865
 source_path: ~/.claude/projects/-Users-smarch-Documents-proj-claude-spark-ideas/43b6bb44-e113-40de-9013-c884cb772865.jsonl
 started: "2026-12-03T02:27:14.660Z"
-captured: "2026-12-03T02:46:47Z"
+captured: "2026-12-03T03:04:42Z"
 cwd: ~/Documents/proj/claude/spark/ideas
 mode: "skill:productivity:intuition-panel"
-turns: 16
+turns: 22
 complete: true
-golden_turns: [6, 10, 12, 16]
+golden_turns: [6, 10, 12, 16, 18, 22]
 labels: [agents, agent-runtime, competitive-analysis, knowledge-mgmt, system-design]
 status: raw
 ---
@@ -200,3 +200,71 @@ one process           ──▶  queue + many workers + handoff to human
 The hard limit: once you strip out the shell, the global memory and the self-learning, **what's left is just a chat loop**. At that point a purpose-built agent (Claude Agent SDK, or a support platform) is easier than fighting a personal agent's defaults. If you go ahead anyway, the safe pattern is **one Hermes instance per customer**, which costs a lot.
 
 **Your move:** Want to explore **the right stack for customer bots** (SDK plus channels), **Hermes as the internal agent behind your support team** (its natural spot), or **multi-tenant memory** (the core hard problem in either case)?
+
+### 17 · **user:**
+
+how does the self learning happens in hermes ?
+
+### 18 · **assistant:**
+
+**CEO:** In Hermes, self-learning means **the agent edits its own instructions**, not that the model's weights change. After a tough task it writes down how it did it, and next time it reads that note back. It's a habit loop built from markdown: experience becomes procedure, and procedure becomes the starting point next time.
+
+**PM:** Day 1: you ask it to set up a staging deploy. It takes 14 tool calls, two of them failures, and ends with it writing `skills/deploy-staging/SKILL.md`. Day 9: the same request finishes in 4 calls because the skill loaded first. Day 20: the deploy script changes, the skill fails, and the agent patches it mid-task. **It doesn't get smarter. It gets less surprised.**
+
+**Architect:** As I understand it there are four loops, and only the last one changes the model:
+```
+1. SKILL   complex task done (many tool calls) ─▶ nudge: "save as skill?" ─▶ SKILL.md
+           skill fails in use ─────────────────▶ agent patches it in place
+2. MEMORY  periodic nudge ─▶ append facts to MEMORY.md / USER.md (size-capped)
+3. RECALL  new session ─▶ full-text search past sessions + summarize ─▶ context
+4. MODEL   trajectories logged ─▶ Nous RL pipeline ─▶ future Hermes models  (offline)
+```
+The hard limit: loops 1–3 grade their own work. Nothing checks whether a skill is actually correct, only that the task *seemed* to succeed. A lucky run gets saved as truth, and with size-capped memory, a newer fact can quietly push out an older, more important one.
+
+**Your move:** Want to dig into **the verifier gap** (how you'd add a grader to loop 1), **loop 4** (why Nous gives away a free agent: your runs become their training data), or **porting loop 1 to Claude Code** (a hook that drafts skills for you to approve)?
+
+### 19 · **user:**
+
+how to embed that behavior in the skills in my repo run by claude code ?
+
+### 20 · **assistant:**
+
+**CEO:** You can add Hermes's habit loop to Claude Code and keep your edge, which is **you staying the editor**. Claude drafts, and you approve. You get accretion with a gate on it, so skills grow from real sessions but nothing goes live without your review.
+
+**PM:** Picture it: you finish a gnarly 25-tool-call debugging session, and before Claude stops it says "this looked reusable, so I drafted `skills/_drafts/fix-flaky-e2e/SKILL.md`". You either `mv` it into place or delete it. Separately, any live skill that breaks mid-use gets a patch plus a changelog line inside that skill. **Two habits: draft new skills after hard work, patch existing ones when they break.**
+
+**Architect:** It takes three parts, all built from existing pieces:
+```
+1. NUDGE   Stop hook ─▶ count tool calls in transcript
+           ≥ N and no skill was used? ─▶ {"decision":"block","reason":"Draft a skill → _drafts/"}
+2. DRAFT   meta-skill `skill-smith/SKILL.md`: format, when to generalize, when NOT to save
+           writes ─▶ .claude/skills/_drafts/<name>/SKILL.md   (not loaded until moved)
+3. PATCH   footer in every skill: "If a step failed and you fixed it, update steps + ## Changelog"
+                           you ─▶ review git diff ─▶ promote / delete
+```
+The hard limit: the Stop hook fires on *every* stop, so without a threshold and a "did we already draft?" flag, it will nag you every turn. And the verifier is still missing. Your review is the grader, so keep drafts small enough to read in 30 seconds.
+
+**Your move:** Want me to **build it now** (Stop hook + skill-smith + drafts folder in this repo), tune **the trigger** (tool-call count vs. a failure-then-fix pattern vs. you typing `/learn`), or design **the "don't save" rules** (what should never become a skill)?
+
+### 21 · **user:**
+
+if hermes builds and improves skills based on past sessions. how is this diffrent from recursive harnesses ?
+
+### 22 · **assistant:**
+
+**CEO:** The difference is **what gets rewritten**. Hermes rewrites the *notebook*: skills and memory, content loaded into a loop that never changes. A recursive harness rewrites the *loop itself*: its code, tools, control flow and system prompt. Hermes learns procedures, while a recursive harness evolves the agent that runs them.
+
+**PM:** Hermes after a month knows that *your* staging deploy needs `--force-migrate`. A recursive harness (in the spirit of Darwin Gödel Machine / SICA) comes back from a weekend of runs having invented a better file-edit tool and a "re-run tests before claiming done" step, and it scores 12 points higher on a benchmark. **The first gets better for you. The second gets better in general.**
+
+**Architect:** They work on different layers, with different pressures doing the selecting:
+```
+                Hermes skills                 Recursive harness
+rewrites        data (SKILL.md, MEMORY.md)    program (harness code, tools, prompts)
+when            online, mid-life              offline, in generations
+selection       "task seemed done" (none)     benchmark score (hard grader)
+lineage         one agent, mutated in place   archive of variants, best survive
+blast radius    one bad skill                 one bad loop ─▶ everything
+```
+The hard limit: recursion only works with **a grader you trust**. Without a grader it isn't evolution, just drift. That's why Hermes stays at the data layer: letting an ungraded agent rewrite its own loop on your live VPS is how it disables its own approval step.
+
+**Your move:** Want to dig into **the middle layer** (an agent that evolves its *own skills* against a small eval suite: Hermes plus a grader), **what's safe to make recursive** (prompts or tools, but never guardrails), or **your Claude Code setup** (which of your skills could get a benchmark)?
