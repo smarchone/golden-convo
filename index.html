@@ -1153,9 +1153,9 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       if (m === 'slide') {
         closeSlideHint(true);
         if (slideIdx < 0) {
-          // Slide steps through the short version when there is one
+          // Slide always steps through the full transcript
           let n = visibleTurn(s);
-          if (s.distilled && !src.short) { renderPost(s, 'short'); n = src.turns[0].n; }
+          if (src.short) { renderPost(s, 'full'); n = src.turns[0].n; }
           showSlide(s, Math.max(0, stepOfTurn(s, n)), true, true);
         }
       } else if (m === app.dataset.view) {
