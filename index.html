@@ -262,6 +262,17 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
 .toc li.on .secs { display: block; }
 .toc .secs button { font-size: 11px; color: var(--ink-3); padding: 2px 8px; }
 .toc .secs li.on button { color: var(--accent); }
+[data-viewing="digest"] .toc { display: none; }
+
+/* ---------- Digest: the synthesized read, derived from the transcript ---------- */
+.digest .out { color: var(--ink-2); font-size: 15.5px; line-height: 1.7; }
+.digest .md h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); margin: 28px 0 8px; }
+.digest .md h2:first-child { margin-top: 4px; }
+.digest .md blockquote { border-left-color: var(--accent-line); color: var(--ink); }
+.cite { font: 11px/1 var(--mono); color: var(--ink-3) !important; background: var(--sunken); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; white-space: nowrap; }
+.cite:hover { color: var(--accent) !important; border-color: var(--accent-line); text-decoration: none !important; }
+.digest-chip { font: 11px/1.4 var(--mono); color: var(--accent); text-decoration: none; border: 1px solid var(--accent-line); border-radius: 5px; padding: 0 6px; }
+.digest-chip:hover { background: var(--accent-soft); }
 
 .peek {
   position: fixed; z-index: 40; padding: 8px 12px; border-radius: 8px; pointer-events: none;
@@ -518,6 +529,9 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
   .expanded .turn.golden { margin-left: -12px; padding-left: 10px; }
   .hold-hint { margin-left: 0; }
   .details-right { align-items: flex-start; }
+  .app-head.has-versions { flex-wrap: wrap; }
+  .app-head.has-versions .head-ctl { flex: 1 1 100%; justify-content: space-between; }
+  .app-head.has-versions #toggle { display: none; } /* the brief's "Expand all" does the same */
 }
 </style>
 </head>
@@ -570,7 +584,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
     const emb = document.getElementById('sessions');
     if (emb && emb.textContent.trim()) return JSON.parse(emb.textContent).map(f => parse(f.path, f.content));
     const built = await fetch('posts.json').catch(() => null);
-    if (built && built.ok) return (await built.json()).map(p => ({ ...p, turns: null }));
+    if (built && built.ok) return (await built.json()).map(p => ({ ...p, turns: null, opt: p.opt || false }));
     const paths = await listPaths();
     return Promise.all(paths.map(p => fetch(p).then(r => r.text()).then(content => parse(p, content))));
   }
@@ -581,6 +595,17 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
     if (!res.ok) throw new Error(`${s.path} (${res.status})`);
     Object.assign(s, parse(s.path, await res.text()));
     return s;
+  }
+
+  // The digest: convo-opt/<YYYY-MM>/<id>.md, a synthesized read derived from the transcript at convo/<YYYY-MM>/<id>.md.
+  // posts.json says which sessions have one (opt: path, or false); without it, the file is probed once.
+  async function digestOf(s) {
+    if (s.digest !== undefined) return s.digest;
+    if (s.opt === false) return (s.digest = null);
+    const path = s.opt || s.path.replace(/^convo\//, 'convo-opt/');
+    const res = await fetch(path).catch(() => null);
+    const m = res && res.ok ? (await res.text()).match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) : null;
+    return (s.digest = m ? { path, fm: jsyaml.load(m[1]) || {}, body: m[2] } : null);
   }
 
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -672,6 +697,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
               <div class="meta">
                 <span>${fmtDate(s.fm.captured)}</span>
                 ${tagsHtml(s.fm.labels)}
+                ${s.opt ? `<a class="digest-chip" href="#${esc(s.id)}/opt" title="A short synthesized read of this conversation">digest</a>` : ''}
               </div>
             </li>`).join('')}
           </ol>`).join('')}
@@ -774,17 +800,62 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
     return `<div class="transcript ${showAll ? 'expanded' : ''}">${out.join('')}</div>`;
   }
 
+  // [t4], [t4–t7], [t2, t9] in the digest become links into the transcript (#<id>-t4).
+  function citeLinks(s, html) {
+    return html.replace(/\[(t\d+(?:\s*[–-]\s*t?\d+)?(?:\s*,\s*t\d+(?:\s*[–-]\s*t?\d+)?)*)\]/g, (_, list) =>
+      list.split(/\s*,\s*/).map(part => {
+        const n = part.match(/\d+/)[0];
+        return `<a class="cite" href="#${esc(s.id)}-t${n}" title="Open turn ${n} in the transcript">${esc(part.replace(/\s+/g, ''))}</a>`;
+      }).join(' '));
+  }
+
+  function digestHtml(s) {
+    const d = s.digest, words = d.body.trim().split(/\s+/).length;
+    return `<div class="transcript digest">
+      <header class="post-intro"><h1>${esc(s.fm.title)}</h1>${tagsHtml(s.fm.labels)}</header>
+      <div class="brief">
+        <div class="brief-top">
+          <span class="brief-badge">Digest</span>
+          <span>~${Math.max(1, Math.round(words / 220))} min read · from the ${s.turns.length}-turn conversation (~${readMins(s.turns)} min)</span>
+        </div>
+        <div class="brief-actions">
+          <span>The agent wrote this from the transcript. Quoted lines are verbatim, and each <span class="cite">t4</span> opens that turn.</span>
+          <a class="btn" href="#${esc(s.id)}">Read the transcript</a>
+        </div>
+      </div>
+      <div class="out md">${citeLinks(s, md(d.body.trim()))}</div>
+      <div class="details">
+        <dl class="colophon">
+          <dt>Captured</dt><dd>${fmtDate(s.fm.captured)}</dd>
+          ${s.fm.model ? `<dt>Model</dt><dd>${esc(s.fm.model)}</dd>` : ''}
+          <dt>Derived from</dt><dd>${esc(d.fm.derived_from || s.path)}</dd>
+        </dl>
+        <div class="details-right">
+          <a class="agent-link" href="${esc(s.id)}.opt.md" title="Digest markdown for agents">agents: ${esc(s.id)}.opt.md ↗</a>
+        </div>
+      </div>
+      <div class="end-foot">
+        <a href="#">← All conversations</a>
+        ${FOOT_HTML}
+      </div>
+    </div>`;
+  }
+
   function toggleHtml(s) {
     const hidden = s.turns.filter(t => !(s.fm.golden_turns || []).includes(t.n)).length;
     return hidden ? `<button class="btn" data-toggle-all aria-pressed="${showAll}">${showAll ? 'Golden only' : `All ${s.turns.length} turns`}</button>` : '';
   }
 
-  function renderPost(s) {
+  function renderPost(s, digest) {
     const golden = new Set(s.fm.golden_turns || []);
     document.body.classList.add('reading');
     tocStep = -1;
+    const versions = s.digest ? `<span class="seg" role="group" aria-label="Version">
+            <button data-version="transcript" aria-pressed="${!digest}">Transcript</button>
+            <button data-version="opt" aria-pressed="${digest}">Digest</button>
+          </span>` : '';
     app.innerHTML = `
-      <header class="app-head">
+      <header class="app-head ${s.digest ? 'has-versions' : ''}">
         <a class="home" href="#"><span>smarchone<span class="dim">:</span> golden convo</span></a>
         <span class="crumbs">
           <span class="crumb-sep">/</span>
@@ -795,7 +866,8 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
         <div class="head-ctl">
           <span class="keyhint" hidden><span class="k-key">← / →</span><span class="k-tap">tap left · right</span></span>
           <span class="count" hidden></span>
-          <span id="toggle">${toggleHtml(s)}</span>
+          ${versions}
+          ${digest ? '' : `<span id="toggle">${toggleHtml(s)}</span>
           <span class="seg" role="group" aria-label="View">
             <button data-view="normal" aria-pressed="true">Normal</button>
             <button data-view="slide" aria-pressed="false">Slide</button>
@@ -803,15 +875,15 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
               <b>Try Slide mode:</b> one exchange per screen, like a deck. Step with <span class="k-key">← →</span><span class="k-tap">a tap left or right</span>.
               <div class="row"><button class="btn ghost" data-hint-close>Not now</button><button class="btn" data-view="slide">Try it</button></div>
             </div>`}
-          </span>
+          </span>`}
         </div>
         <i class="prog"></i>
       </header>
-      <div class="layout" data-viewing="normal">
+      <div class="layout" data-viewing="${digest ? 'digest' : 'normal'}">
         ${tocHtml(s, golden)}
         <div class="peek" role="tooltip" hidden></div>
         <section class="pane">
-          <div class="screen" tabindex="0">${transcriptHtml(s, golden)}</div>
+          <div class="screen" tabindex="0">${digest ? digestHtml(s) : transcriptHtml(s, golden)}</div>
         </section>
       </div>`;
 
@@ -841,8 +913,8 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
   }
 
   let lastTracked = null;
-  function track(s) {
-    const path = location.pathname + (s ? '#' + s.id : '');
+  function track(s, digest) {
+    const path = location.pathname + (s ? '#' + s.id + (digest ? '/opt' : '') : '');
     if (path === lastTracked || typeof gtag !== 'function') return;
     lastTracked = path;
     gtag('event', 'page_view', { page_location: location.origin + path, page_path: path, page_title: s ? s.fm.title : 'Golden Convo' });
@@ -864,7 +936,8 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
   }
 
   let slideIdx = -1, typing = null;
-  const bare = h => h.replace(/\/(normal|slide)$/, '');
+  const bare = h => h.replace(/\/(normal|slide|opt)$/, '');
+  const wantsDigest = () => /\/opt$/.test(location.hash);
   const stepOfTurn = (s, n) => stepsOf(s).findIndex(st => st.some(t => t.n === n));
 
   const stepsOf = s => s.steps || (s.steps = s.turns.reduce((out, t) => {
@@ -1094,18 +1167,23 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
   async function route() {
     const h = bare(location.hash.slice(1));
     const s = h && sessions.find(x => h === x.id || h.startsWith(x.id + '-t'));
-    track(s);
     if (s) {
-      const same = app.dataset.current === s.id;
+      // #<id>/opt shows the digest when the session has one; every other link opens the transcript, as before
+      const view = wantsDigest() ? 'digest' : 'transcript';
+      const same = app.dataset.current === s.id && app.dataset.view === view;
       if (!same) {
-        if (!s.turns) {
-          app.innerHTML = '<p class="status-msg">Loading session…</p>';
-          try { await full(s); }
+        if (!s.turns || s.digest === undefined) {
+          if (!s.turns) app.innerHTML = '<p class="status-msg">Loading session…</p>';
+          try { await full(s); await digestOf(s); }
           catch (err) { app.innerHTML = `<p class="status-msg">Couldn't load ${esc(err.message)}. Try reloading.</p>`; app.dataset.current = ''; return; }
-          if (bare(location.hash.slice(1)) !== h) return;
+          if (bare(location.hash.slice(1)) !== h || (wantsDigest() ? 'digest' : 'transcript') !== view) return;
         }
-        showAll = false; slideIdx = -1; renderPost(s); app.dataset.current = s.id;
+        const digest = view === 'digest' && !!s.digest;
+        showAll = false; slideIdx = -1; renderPost(s, digest); app.dataset.current = s.id; app.dataset.view = view;
+        track(s, digest);
+        if (digest) { app.querySelector('.screen').scrollTop = 0; return; }
       }
+      if (app.dataset.view === 'digest') return;
       if (slideIdx >= 0) {
         const m = h.match(/-t(\d+)$/), i = m ? stepOfTurn(s, +m[1]) : 0;
         if (i !== slideIdx) showSlide(s, Math.max(0, i), false, !m);
@@ -1115,6 +1193,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
       if (el) { const fold = el.closest('.fold'); if (fold) fold.open = true; el.scrollIntoView({ block: 'start' }); }
       else if (!same) app.querySelector('.screen').scrollTop = 0;
     } else {
+      track(null);
       renderIndex(); app.dataset.current = ''; window.scrollTo(0, 0);
     }
   }
@@ -1136,6 +1215,8 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
     }
     if (e.target.closest('[data-clear]')) { activeLabel = null; renderIndex(); return; }
     const s = sessions.find(x => x.id === app.dataset.current);
+    const version = e.target.closest('[data-version]');
+    if (s && version) { location.hash = s.id + (version.dataset.version === 'opt' ? '/opt' : ''); return; }
     if (e.target.closest('[data-hint-close]')) { closeSlideHint(false); app.querySelector('.screen')?.focus({ preventScroll: true }); return; }
     const view = e.target.closest('[data-view]');
     if (s && view) {
