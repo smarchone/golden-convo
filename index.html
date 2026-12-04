@@ -296,6 +296,8 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 }
 .colophon dt { text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; }
 .colophon dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.colophon a { text-decoration: none; }
+.colophon a:hover { color: var(--accent); }
 .details-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 12.5px; color: var(--ink-3); }
 .agent-link { font: 12px/1.4 var(--mono); color: var(--ink-3); text-decoration: none; }
 .agent-link:hover { color: var(--accent); }
@@ -769,10 +771,10 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
         <dl class="colophon">
           <dt>Captured</dt><dd>${fmtDate(s.fm.captured)}</dd>
           ${d.fm.model ? `<dt>Distilled by</dt><dd>${esc(d.fm.model)}</dd>` : ''}
-          <dt>Derived from</dt><dd>${esc(d.fm.derived_from || s.path)}</dd>
+          <dt>Derived from</dt><dd><a href="#${esc(s.id)}" title="Open the full transcript">${esc(d.fm.derived_from || s.path)}</a></dd>
         </dl>
         <div class="details-right">
-          <a class="agent-link" href="${esc(s.id)}.opt.md" title="Short version, markdown for agents">agents: ${esc(s.id)}.opt.md ↗</a>
+          <a class="agent-link" href="${esc(s.id)}.md" title="Raw markdown for agents">agents: ${esc(s.id)}.md ↗</a>
           <span>${d.turns.length} turns</span>
         </div>
       </div>
@@ -1153,9 +1155,9 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       if (m === 'slide') {
         closeSlideHint(true);
         if (slideIdx < 0) {
-          // Slide steps through the short version when there is one
+          // Slide always steps through the full transcript
           let n = visibleTurn(s);
-          if (s.distilled && !src.short) { renderPost(s, 'short'); n = src.turns[0].n; }
+          if (src.short) { renderPost(s, 'full'); n = src.turns[0].n; }
           showSlide(s, Math.max(0, stepOfTurn(s, n)), true, true);
         }
       } else if (m === app.dataset.view) {
