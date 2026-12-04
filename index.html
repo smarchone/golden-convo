@@ -73,6 +73,8 @@ svg { display: block; flex: none; }
 .crumb-model { color: var(--ink-3); font-size: 12.5px; white-space: nowrap; flex: none; font-family: var(--mono); }
 .grow { flex: 1; }
 .head-ctl { display: flex; align-items: center; gap: 10px; flex: none; }
+/* on a post, end the controls at the reading column's right edge (960px column, 28px padding) */
+body.reading .app-head { padding-right: max(28px, calc((100% - 960px) / 2 + 28px)); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -485,6 +487,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 
 @media (max-width: 820px) {
   .app-head { padding: 10px 14px; gap: 8px; }
+  body.reading .app-head { padding-right: 14px; }
   .home { width: auto; padding-left: 0; margin-right: 0; font-size: 14.5px; }
   .crumbs, .keyhint { display: none !important; }
   .index-wrap { padding: 28px 16px 48px; }
