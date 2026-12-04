@@ -73,6 +73,8 @@ svg { display: block; flex: none; }
 .crumb-model { color: var(--ink-3); font-size: 12.5px; white-space: nowrap; flex: none; font-family: var(--mono); }
 .grow { flex: 1; }
 .head-ctl { display: flex; align-items: center; gap: 10px; flex: none; }
+/* on a post, end the controls at the reading column's right edge (960px column, 28px padding) */
+body.reading .app-head { padding-right: max(28px, calc((100% - 960px) / 2 + 28px)); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -145,7 +147,7 @@ svg { display: block; flex: none; }
 .try-slide .k-key, .try-slide .k-tap { white-space: nowrap; color: var(--ink); }
 .try-slide .row { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
 .try-slide .row button { padding: 4px 10px; font-size: 12.5px; }
-.try-slide [data-view] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.try-slide [data-mode] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .try-slide { animation: tip-in .25s ease-out both .6s; }
   @keyframes tip-in { from { opacity: 0; transform: translateY(-4px); } }
@@ -262,16 +264,12 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
 .toc li.on .secs { display: block; }
 .toc .secs button { font-size: 11px; color: var(--ink-3); padding: 2px 8px; }
 .toc .secs li.on button { color: var(--accent); }
-[data-viewing="distilled"] .toc { display: none; }
 
 /* ---------- Distilled: the same conversation in fewer, tighter turns, derived from the transcript ---------- */
-.distilled .turn-num { pointer-events: none; }
 .distilled .prompt p + p { margin-top: .6em; }
 .cite { font: 11px/1 var(--mono); color: var(--ink-3) !important; background: var(--sunken); border: 1px solid var(--line); border-radius: 5px; padding: 2px 5px; white-space: nowrap; text-decoration: none !important; }
 .cite:hover { color: var(--accent) !important; border-color: var(--accent-line); }
 p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px; display: flex; gap: 4px; flex-wrap: wrap; }
-.distilled-chip { font: 11px/1.4 var(--mono); color: var(--accent); text-decoration: none; border: 1px solid var(--accent-line); border-radius: 5px; padding: 0 6px; }
-.distilled-chip:hover { background: var(--accent-soft); }
 
 .peek {
   position: fixed; z-index: 40; padding: 8px 12px; border-radius: 8px; pointer-events: none;
@@ -347,13 +345,13 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   text-transform: uppercase; letter-spacing: .08em; margin-top: 2px;
 }
 
-.expanded .turn.golden {
+.transcript:not(.stage) .turn.golden {
   margin-left: -16px;
   padding-left: calc(var(--gutter) + 14px);
   border-left: 2px solid var(--accent);
   background: linear-gradient(90deg, var(--accent-soft), transparent 65%);
 }
-.expanded .turn.golden .who { left: 14px; }
+.transcript:not(.stage) .turn.golden .who { left: 14px; }
 
 .prompt { color: var(--ink); font-weight: 450; overflow-wrap: anywhere; }
 .prompt > :first-child { margin-top: 0; }
@@ -385,31 +383,6 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 .md a:hover { text-decoration: underline; }
 .md hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
 
-.ctx {
-  font-size: 13px; line-height: 1.5; color: var(--ink-3);
-  margin: 0 0 12px; padding: 7px 12px;
-  background: var(--panel); border-left: 2px solid var(--line); border-radius: 0 6px 6px 0;
-  overflow-wrap: anywhere;
-}
-.ctx b { color: var(--ink-2); font-weight: 500; }
-.fold[open] + .turn .ctx { display: none; }
-
-/* ---------- Folded non-golden runs ---------- */
-.fold { margin: 12px 0; }
-.fold:first-child { margin-top: 0; }
-.fold > summary {
-  list-style: none; cursor: pointer;
-  font: 12.5px/1 var(--sans); color: var(--ink-3);
-  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-  padding: 10px 14px; display: flex; gap: 10px; align-items: center;
-  transition: color .15s, border-color .15s;
-}
-.fold > summary::-webkit-details-marker { display: none; }
-.fold > summary::before { content: "▸"; color: var(--ink-3); transition: transform .15s; font-size: 11px; }
-.fold[open] > summary::before { transform: rotate(90deg); }
-.fold > summary:hover { color: var(--ink-2); border-color: var(--ink-3); }
-.fold[open] > summary { margin-bottom: 8px; }
-.fold .turn:first-of-type { border-top: 0; }
 
 /* ---------- Brief & Reading cues ---------- */
 .brief {
@@ -431,11 +404,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   background: var(--accent-soft); padding: 4px 8px; border-radius: 6px;
 }
 .brief-why { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
-.brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 2px; font-size: 12.5px; color: var(--ink-3); }
-.brief-actions button {
-  background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit;
-}
-.brief-actions button:hover { text-decoration: underline; }
+.brief-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
 
 /* Multi-voice speaker chips in the left gutter & extracted roles */
 .turn.has-voices .who {
@@ -518,6 +487,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 
 @media (max-width: 820px) {
   .app-head { padding: 10px 14px; gap: 8px; }
+  body.reading .app-head { padding-right: 14px; }
   .home { width: auto; padding-left: 0; margin-right: 0; font-size: 14.5px; }
   .crumbs, .keyhint { display: none !important; }
   .index-wrap { padding: 28px 16px 48px; }
@@ -525,12 +495,9 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   .turn { padding: 14px 0; }
   .turn .who, .voice .chip-v { position: static; width: auto; flex-direction: row; align-items: center; gap: 10px; margin-bottom: 6px; }
   .turn.has-voices .who { margin-bottom: 8px; }
-  .expanded .turn.golden { margin-left: -12px; padding-left: 10px; }
+  .transcript:not(.stage) .turn.golden { margin-left: -12px; padding-left: 10px; }
   .hold-hint { margin-left: 0; }
   .details-right { align-items: flex-start; }
-  .app-head.has-versions { flex-wrap: wrap; }
-  .app-head.has-versions .head-ctl { flex: 1 1 100%; justify-content: space-between; }
-  .app-head.has-versions #toggle { display: none; } /* the brief's "Expand all" does the same */
 }
 </style>
 </head>
@@ -548,7 +515,9 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   const app = document.getElementById('app');
   let sessions = [];
   let activeLabel = null;
-  let showAll = false;
+  // What the post shows: the short (distilled) turns or the full transcript. Slide steps through the same turns.
+  // pre is the turn-id prefix: #<id>-t4 is transcript turn 4, #<id>-d4 is short turn 4.
+  let src = { turns: [], pre: 't', short: false };
 
   // Both turn-marker formats in the repo: "### 3 · **user:**" and "**3. user:**"
   const TURN = /^(?:### (\d+) · \*\*(user|assistant):\*\*|\*\*(\d+)\. (user|assistant):\*\*)[ \t]*$/gm;
@@ -693,11 +662,10 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
           <p class="eyebrow">${esc(month)}</p>
           <ol class="list">${items.map(s => `
             <li class="entry">
-              <h2><a href="#${esc(s.id)}">${esc(s.fm.title)}</a></h2>
+              <h2><a href="#${esc(s.id)}${s.opt ? '/opt' : ''}">${esc(s.fm.title)}</a></h2>
               <div class="meta">
                 <span>${fmtDate(s.fm.captured)}</span>
                 ${tagsHtml(s.fm.labels)}
-                ${s.opt ? `<a class="distilled-chip" href="#${esc(s.id)}/opt" title="The same conversation, distilled for reading">distilled</a>` : ''}
               </div>
             </li>`).join('')}
           </ol>`).join('')}
@@ -706,7 +674,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     document.title = 'smarchone: golden convo';
   }
 
-  function turnHtml(s, t, golden, ctx, distilled) {
+  function turnHtml(s, t, golden, distilled) {
     const id = `${s.id}-${distilled ? 'd' : 't'}${t.n}`;
     const roleLabel = t.role === 'user' ? 'You' : 'Agent';
     const html = formatTurnBody(t.text, t.role === 'user', sessionVoices(s));
@@ -719,7 +687,6 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
           <a class="turn-num" href="#${id}">#${t.n}</a>
           ${golden ? '<span class="golden-chip">golden</span>' : ''}
         </div>
-        ${ctx ? `<p class="ctx"><b>Replying to:</b> ${esc(clip(ctx, 180))}</p>` : ''}
         <div class="${t.role === 'user' ? 'prompt' : 'out md'}">${body}</div>
       </section>`;
   }
@@ -731,23 +698,15 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       `<span class="role-pill" style="--vc:${c}">${esc(name)}</span>`).join('')}</span>`;
   }
 
-  function briefHtml(s, golden) {
-    const gTurns = s.turns.filter(t => golden.has(t.n));
-    const fullMin = readMins(s.turns);
-    const goldMin = gTurns.length ? readMins(gTurns) : fullMin;
-    const hasHidden = gTurns.length > 0 && gTurns.length < s.turns.length;
+  function briefHtml(s) {
     return `
       <div class="brief">
         <div class="brief-top">
-          <span class="brief-badge">${hasHidden ? `${gTurns.length} golden of ${s.turns.length} turns` : `${s.turns.length} turns`}</span>
-          <span>${hasHidden ? `~${goldMin} min highlights · ~${fullMin} min full` : `~${fullMin} min read`}</span>
+          <span class="brief-badge">${s.turns.length} turns</span>
+          <span>~${readMins(s.turns)} min read</span>
           ${rolesHtml(s)}
         </div>
         ${s.fm.why ? `<p class="brief-why">${esc(s.fm.why)}</p>` : ''}
-        ${hasHidden ? `<div class="brief-actions">
-          <span>Non-golden turns are tucked away so you can read the core thread first.</span>
-          <button type="button" data-toggle-all>${showAll ? 'Show highlights only' : `Expand all ${s.turns.length} turns`}</button>
-        </div>` : ''}
       </div>`;
   }
 
@@ -773,32 +732,14 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       </div>`;
   }
 
+  // Full: every turn, golden ones marked.
   function transcriptHtml(s, golden) {
-    const out = [
-      `<header class="post-intro"><h1>${esc(s.fm.title)}</h1>${tagsHtml(s.fm.labels)}</header>`,
-      briefHtml(s, golden)
-    ];
-    let run = [];
-    const flush = () => {
-      if (!run.length) return;
-      const a = run[0].n, b = run[run.length - 1].n;
-      out.push(`
-        <details class="fold">
-          <summary>${run.length === 1 ? `Turn ${a}` : `Turns ${a}–${b}`} · ${run.length} earlier/supporting</summary>
-          ${run.map(t => turnHtml(s, t, false)).join('')}
-        </details>`);
-      run = [];
-    };
-    s.turns.forEach((t, i) => {
-      if (!golden.has(t.n)) { run.push(t); return; }
-      flush();
-      const prev = s.turns[i - 1];
-      const ctx = t.role === 'assistant' && prev && prev.role === 'user' && !golden.has(prev.n) ? plain(prev.text) : '';
-      out.push(turnHtml(s, t, true, ctx));
-    });
-    flush();
-    out.push(colophonHtml(s));
-    return `<div class="transcript ${showAll ? 'expanded' : ''}">${out.join('')}</div>`;
+    return `<div class="transcript">
+      <header class="post-intro"><h1>${esc(s.fm.title)}</h1>${tagsHtml(s.fm.labels)}</header>
+      ${briefHtml(s)}
+      ${s.turns.map(t => turnHtml(s, t, golden.has(t.n))).join('')}
+      ${colophonHtml(s)}
+    </div>`;
   }
 
   // [t4], [t4–t7], [t2, t9] in the distilled turns become links into the transcript (#<id>-t4).
@@ -816,17 +757,14 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       <header class="post-intro"><h1>${esc(s.fm.title)}</h1>${tagsHtml(s.fm.labels)}</header>
       <div class="brief">
         <div class="brief-top">
-          <span class="brief-badge">Distilled · ${d.turns.length} of ${s.turns.length} turns</span>
+          <span class="brief-badge">Short · ${d.turns.length} of ${s.turns.length} turns</span>
           <span>~${readMins(d.turns)} min read · ~${readMins(s.turns)} min full</span>
           ${rolesHtml(s)}
         </div>
         ${s.fm.why ? `<p class="brief-why">${esc(s.fm.why)}</p>` : ''}
-        <div class="brief-actions">
-          <span>The same conversation, tightened by the agent: your words are verbatim, replies are condensed, and each <span class="cite">t4</span> opens the original turn.</span>
-          <a class="btn" href="#${esc(s.id)}">Full transcript</a>
-        </div>
+        <p class="brief-note">The same conversation, tightened by the agent: your words are verbatim, replies are condensed, and each <span class="cite">t4</span> opens the original turn.</p>
       </div>
-      ${d.turns.map(t => turnHtml(s, t, false, '', true)).join('')}
+      ${d.turns.map(t => turnHtml(s, t, false, true)).join('')}
       <div class="details">
         <dl class="colophon">
           <dt>Captured</dt><dd>${fmtDate(s.fm.captured)}</dd>
@@ -834,7 +772,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
           <dt>Derived from</dt><dd>${esc(d.fm.derived_from || s.path)}</dd>
         </dl>
         <div class="details-right">
-          <a class="agent-link" href="${esc(s.id)}.opt.md" title="Distilled markdown for agents">agents: ${esc(s.id)}.opt.md ↗</a>
+          <a class="agent-link" href="${esc(s.id)}.opt.md" title="Short version, markdown for agents">agents: ${esc(s.id)}.opt.md ↗</a>
           <span>${d.turns.length} turns</span>
         </div>
       </div>
@@ -845,21 +783,29 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     </div>`;
   }
 
-  function toggleHtml(s) {
-    const hidden = s.turns.filter(t => !(s.fm.golden_turns || []).includes(t.n)).length;
-    return hidden ? `<button class="btn" data-toggle-all aria-pressed="${showAll}">${showAll ? 'Golden only' : `All ${s.turns.length} turns`}</button>` : '';
+  // One control: Short | Full | Slide (Short only when the post has a distilled version).
+  function modeHtml(s) {
+    return `<span class="seg" role="group" aria-label="Read as">
+            ${s.distilled ? '<button data-mode="short">Short</button>' : ''}
+            <button data-mode="full">Full</button>
+            <button data-mode="slide">Slide</button>
+            ${seenSlideHint() ? '' : `<div class="try-slide" role="dialog" aria-label="Try Slide mode">
+              <b>Try Slide mode:</b> one exchange per screen, like a deck. Step with <span class="k-key">← →</span><span class="k-tap">a tap left or right</span>.
+              <div class="row"><button class="btn ghost" data-hint-close>Not now</button><button class="btn" data-mode="slide">Try it</button></div>
+            </div>`}
+          </span>`;
   }
 
-  function renderPost(s, distilled) {
-    const golden = new Set(s.fm.golden_turns || []);
+  const bodyHtml = s => src.short ? distilledHtml(s) : transcriptHtml(s, new Set(s.fm.golden_turns || []));
+
+  function renderPost(s, view) {
+    const short = view === 'short' && !!s.distilled;
+    src = short ? { turns: s.distilled.turns, pre: 'd', short } : { turns: s.turns, pre: 't', short };
+    app.dataset.view = short ? 'short' : 'full';
     document.body.classList.add('reading');
     tocStep = -1;
-    const versions = s.distilled ? `<span class="seg" role="group" aria-label="Version">
-            <button data-version="transcript" aria-pressed="${!distilled}">Transcript</button>
-            <button data-version="opt" aria-pressed="${distilled}">Distilled</button>
-          </span>` : '';
     app.innerHTML = `
-      <header class="app-head ${s.distilled ? 'has-versions' : ''}">
+      <header class="app-head">
         <a class="home" href="#"><span>smarchone<span class="dim">:</span> golden convo</span></a>
         <span class="crumbs">
           <span class="crumb-sep">/</span>
@@ -870,28 +816,19 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
         <div class="head-ctl">
           <span class="keyhint" hidden><span class="k-key">← / →</span><span class="k-tap">tap left · right</span></span>
           <span class="count" hidden></span>
-          ${versions}
-          ${distilled ? '' : `<span id="toggle">${toggleHtml(s)}</span>
-          <span class="seg" role="group" aria-label="View">
-            <button data-view="normal" aria-pressed="true">Normal</button>
-            <button data-view="slide" aria-pressed="false">Slide</button>
-            ${seenSlideHint() ? '' : `<div class="try-slide" role="dialog" aria-label="Try Slide mode">
-              <b>Try Slide mode:</b> one exchange per screen, like a deck. Step with <span class="k-key">← →</span><span class="k-tap">a tap left or right</span>.
-              <div class="row"><button class="btn ghost" data-hint-close>Not now</button><button class="btn" data-view="slide">Try it</button></div>
-            </div>`}
-          </span>`}
+          ${modeHtml(s)}
         </div>
         <i class="prog"></i>
       </header>
-      <div class="layout" data-viewing="${distilled ? 'distilled' : 'normal'}">
-        ${tocHtml(s, golden)}
+      <div class="layout" data-viewing="normal">
+        ${tocHtml(s, short ? new Set() : new Set(s.fm.golden_turns || []))}
         <div class="peek" role="tooltip" hidden></div>
         <section class="pane">
-          <div class="screen" tabindex="0">${distilled ? distilledHtml(s) : transcriptHtml(s, golden)}</div>
+          <div class="screen" tabindex="0">${bodyHtml(s)}</div>
         </section>
       </div>`;
+    syncView();
 
-    applyFolds();
     const screen = app.querySelector('.screen');
     let pending = false;
     const follow = () => {
@@ -909,11 +846,6 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     screen.focus({ preventScroll: true });
     scrollProgress();
     document.title = s.fm.title;
-  }
-
-  function applyFolds() {
-    app.querySelectorAll('.fold').forEach(d => { d.open = showAll; });
-    app.querySelector('.transcript')?.classList.toggle('expanded', showAll);
   }
 
   let lastTracked = null;
@@ -941,10 +873,11 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 
   let slideIdx = -1, typing = null;
   const bare = h => h.replace(/\/(normal|slide|opt)$/, '');
-  const wantsDistilled = () => /\/opt$/.test(location.hash);
+  // #<id>/opt and #<id>-d4 are the short version; #<id> and #<id>-t4 stay the full transcript, as before.
+  const wantsShort = () => /\/opt$|-d\d+$/.test(location.hash);
   const stepOfTurn = (s, n) => stepsOf(s).findIndex(st => st.some(t => t.n === n));
 
-  const stepsOf = s => s.steps || (s.steps = s.turns.reduce((out, t) => {
+  const stepsOf = () => src.steps || (src.steps = src.turns.reduce((out, t) => {
     const last = out[out.length - 1];
     if (t.role === 'assistant' && last && last.length === 1 && last[0].role === 'user') last.push(t); else out.push([t]);
     return out;
@@ -955,7 +888,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     const prevDis = slideIdx <= 0 ? 'disabled' : '';
     const nextDis = slideIdx >= steps.length - 1 ? 'disabled' : '';
     return `<div class="transcript stage">
-      ${steps[slideIdx].map(t => turnHtml(s, t, false)).join('')}
+      ${steps[slideIdx].map(t => turnHtml(s, t, !src.short && (s.fm.golden_turns || []).includes(t.n), src.short)).join('')}
       <div class="slide-nav">
         <button class="btn" type="button" data-step="-1" ${prevDis}>← Previous</button>
         <span class="count">${slideIdx + 1} / ${steps.length}</span>
@@ -1038,7 +971,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   function headsOfStep(s, i) {
     if (slideIdx >= 0) return headsIn(app.querySelector('.stage'));
     return stepsOf(s)[i].filter(t => t.role === 'assistant')
-      .flatMap(t => { const el = document.getElementById(`${s.id}-t${t.n}`); return el ? headsIn(el.querySelector('.out')) : []; });
+      .flatMap(t => { const el = document.getElementById(`${s.id}-${src.pre}${t.n}`); return el ? headsIn(el.querySelector('.out')) : []; });
   }
 
   const topInset = () => (slideIdx >= 0 && app.querySelector('.stage .turn.user')?.offsetHeight) || 0;
@@ -1053,16 +986,14 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 
   function goToStep(s, i) {
     if (slideIdx >= 0) return showSlide(s, i, false, false);
-    const el = document.getElementById(`${s.id}-t${stepsOf(s)[i][0].n}`);
+    const el = document.getElementById(`${s.id}-${src.pre}${stepsOf(s)[i][0].n}`);
     if (!el) return;
-    const fold = el.closest('.fold'); if (fold) fold.open = true;
     el.scrollIntoView({ block: 'start' });
   }
 
   function goToSection(s, i, k) {
     if (slideIdx >= 0 && slideIdx !== i) showSlide(s, i, false, false);
     typing?.finish();
-    if (slideIdx < 0) stepsOf(s)[i].forEach(t => { const f = document.getElementById(`${s.id}-t${t.n}`)?.closest('.fold'); if (f) f.open = true; });
     const h = headsOfStep(s, i)[k], screen = app.querySelector('.screen');
     if (!h) return;
     screen.scrollTop += h.getBoundingClientRect().top - screen.getBoundingClientRect().top - topInset() - 16;
@@ -1103,7 +1034,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     updateDeck(s);
     const reply = screen.querySelector('.out');
     if (animate && reply) holdReply(reply);
-    history[push ? 'pushState' : 'replaceState'](null, '', '#' + s.id + '-t' + steps[slideIdx][0].n);
+    history[push ? 'pushState' : 'replaceState'](null, '', '#' + s.id + '-' + src.pre + steps[slideIdx][0].n);
     syncView();
   }
 
@@ -1114,11 +1045,10 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     slideIdx = -1;
     const prog = app.querySelector('.prog'), screen = app.querySelector('.screen');
     prog?.classList.remove('sliding');
-    screen.innerHTML = transcriptHtml(s, new Set(s.fm.golden_turns || []));
-    applyFolds(); syncView();
-    history.replaceState(null, '', '#' + s.id + '-t' + n);
-    const el = document.getElementById(s.id + '-t' + n);
-    if (el) { const f = el.closest('.fold'); if (f) f.open = true; el.scrollIntoView({ block: 'start' }); }
+    screen.innerHTML = bodyHtml(s);
+    syncView();
+    history.replaceState(null, '', '#' + s.id + '-' + src.pre + n);
+    document.getElementById(s.id + '-' + src.pre + n)?.scrollIntoView({ block: 'start' });
     updateDeck(s);
   }
 
@@ -1128,15 +1058,13 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     const turns = [...app.querySelectorAll('.screen .turn')].filter(shown);
     const edge = app.querySelector('.screen').getBoundingClientRect().top + 24;
     const top = turns.find(el => el.getBoundingClientRect().bottom > edge) || turns[turns.length - 1];
-    return top ? +top.id.match(/-t(\d+)$/)[1] : (s.turns[0]?.n ?? 1);
+    return top ? +top.id.match(/-[td](\d+)$/)[1] : (src.turns[0]?.n ?? 1);
   }
 
   function syncView() {
-    const sliding = slideIdx >= 0;
-    app.querySelector('.layout').dataset.viewing = sliding ? 'slide' : 'normal';
-    const tgl = document.getElementById('toggle');
-    if (tgl) tgl.hidden = sliding;
-    app.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === (sliding ? 'slide' : 'normal'))));
+    const mode = slideIdx >= 0 ? 'slide' : app.dataset.view;
+    app.querySelector('.layout').dataset.viewing = slideIdx >= 0 ? 'slide' : 'normal';
+    app.querySelectorAll('.app-head [data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   }
 
   function advance(s, d) {
@@ -1170,31 +1098,30 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 
   async function route() {
     const h = bare(location.hash.slice(1));
-    const s = h && sessions.find(x => h === x.id || h.startsWith(x.id + '-t'));
+    const s = h && sessions.find(x => h === x.id || h.startsWith(x.id + '-t') || h.startsWith(x.id + '-d'));
     if (s) {
-      // #<id>/opt shows the distilled conversation when the session has one; every other link opens the transcript, as before
-      const view = wantsDistilled() ? 'distilled' : 'transcript';
-      const same = app.dataset.current === s.id && app.dataset.view === view;
-      if (!same) {
+      const view = wantsShort() ? 'short' : 'full';
+      if (app.dataset.current !== s.id || s.distilled === undefined) {
         if (!s.turns || s.distilled === undefined) {
           if (!s.turns) app.innerHTML = '<p class="status-msg">Loading session…</p>';
           try { await full(s); await distilledOf(s); }
           catch (err) { app.innerHTML = `<p class="status-msg">Couldn't load ${esc(err.message)}. Try reloading.</p>`; app.dataset.current = ''; return; }
-          if (bare(location.hash.slice(1)) !== h || (wantsDistilled() ? 'distilled' : 'transcript') !== view) return;
+          if (bare(location.hash.slice(1)) !== h) return;
         }
-        const distilled = view === 'distilled' && !!s.distilled;
-        showAll = false; slideIdx = -1; renderPost(s, distilled); app.dataset.current = s.id; app.dataset.view = view;
-        track(s, distilled);
-        if (distilled) { app.querySelector('.screen').scrollTop = 0; return; }
       }
-      if (app.dataset.view === 'distilled') return;
+      const shown = view === 'short' && s.distilled ? 'short' : 'full';
+      const same = app.dataset.current === s.id && app.dataset.view === shown;
+      if (!same) {
+        slideIdx = -1; renderPost(s, shown); app.dataset.current = s.id;
+        track(s, shown === 'short');
+      }
       if (slideIdx >= 0) {
-        const m = h.match(/-t(\d+)$/), i = m ? stepOfTurn(s, +m[1]) : 0;
+        const m = h.match(/-[td](\d+)$/), i = m ? stepOfTurn(s, +m[1]) : 0;
         if (i !== slideIdx) showSlide(s, Math.max(0, i), false, !m);
         return;
       }
       const el = h !== s.id && document.getElementById(h);
-      if (el) { const fold = el.closest('.fold'); if (fold) fold.open = true; el.scrollIntoView({ block: 'start' }); }
+      if (el) el.scrollIntoView({ block: 'start' });
       else if (!same) app.querySelector('.screen').scrollTop = 0;
     } else {
       track(null);
@@ -1219,15 +1146,24 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     }
     if (e.target.closest('[data-clear]')) { activeLabel = null; renderIndex(); return; }
     const s = sessions.find(x => x.id === app.dataset.current);
-    const version = e.target.closest('[data-version]');
-    if (s && version) { location.hash = s.id + (version.dataset.version === 'opt' ? '/opt' : ''); return; }
     if (e.target.closest('[data-hint-close]')) { closeSlideHint(false); app.querySelector('.screen')?.focus({ preventScroll: true }); return; }
-    const view = e.target.closest('[data-view]');
-    if (s && view) {
-      closeSlideHint(true);
-      if (view.dataset.view === 'slide' && slideIdx < 0) { const n = visibleTurn(s); showSlide(s, Math.max(0, stepOfTurn(s, n)), true, true); }
-      else if (view.dataset.view === 'normal') exitSlide(s);
-      app.querySelector('.screen').focus({ preventScroll: true });
+    const mode = e.target.closest('[data-mode]');
+    if (s && mode) {
+      const m = mode.dataset.mode;
+      if (m === 'slide') {
+        closeSlideHint(true);
+        if (slideIdx < 0) {
+          // Slide steps through the short version when there is one
+          let n = visibleTurn(s);
+          if (s.distilled && !src.short) { renderPost(s, 'short'); n = src.turns[0].n; }
+          showSlide(s, Math.max(0, stepOfTurn(s, n)), true, true);
+        }
+      } else if (m === app.dataset.view) {
+        if (slideIdx >= 0) exitSlide(s);
+      } else {
+        location.hash = s.id + (m === 'short' ? '/opt' : '');
+      }
+      app.querySelector('.screen')?.focus({ preventScroll: true });
       return;
     }
     const sec = e.target.closest('[data-sec]');
@@ -1236,13 +1172,6 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     if (s && go) { goToStep(s, +go.dataset.goto); app.querySelector('.screen').focus({ preventScroll: true }); return; }
     const stepBtn = e.target.closest('[data-step]');
     if (s && stepBtn) { advance(s, +stepBtn.dataset.step); app.querySelector('.screen').focus({ preventScroll: true }); return; }
-    if (e.target.closest('[data-toggle-all]') && s) {
-      showAll = !showAll; applyFolds();
-      document.getElementById('toggle').innerHTML = toggleHtml(s);
-      const b = app.querySelector('.brief');
-      if (b) b.outerHTML = briefHtml(s, new Set(s.fm.golden_turns || []));
-      app.querySelector('.screen').focus({ preventScroll: true });
-    }
   });
 
   load().then(list => {
