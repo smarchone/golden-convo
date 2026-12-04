@@ -3,8 +3,10 @@
 // emitted with `unlisted: true`, so its #id link still opens while the index leaves it out.
 // Fails on a listed path that is missing or has no frontmatter; an unlisted file with broken frontmatter is skipped.
 // It also writes <id>.md next to the output (the same id as the #<id> link): each session's markdown without its frontmatter, a plain URL for agents.
+// A session with a distilled version (convo-opt/<YYYY-MM>/<id>.md: the same conversation in fewer, tighter turns) gets
+// opt: <path>, opened at #<id>/opt, and it is written as <id>.opt.md. It never adds a session: one without a transcript is ignored.
 // Usage: node tools/build-posts.mjs [out]   (npm install first, for js-yaml). tools/serve.mjs reuses buildPosts().
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
@@ -17,11 +19,14 @@ function post(path) {
   const fm = yaml.load(m[1]) || {};
   if (!fm.title || !fm.captured) throw new Error(`${path}: frontmatter needs title and captured`);
   const meta = Object.fromEntries(KEEP.filter(k => fm[k] != null).map(k => [k, fm[k]]));
-  return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta };
+  const opt = optPath(path);
+  return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta, ...(existsSync(opt) && { opt }) };
 }
 
 // Every convo/<YYYY-MM>/<file>.md in the repo.
 const CONVO = 'convo';
+// The distilled version that sits beside a session: convo/2026-12/x.md -> convo-opt/2026-12/x.md
+export const optPath = path => path.replace(/^convo\//, 'convo-opt/');
 function sessionFiles() {
   return readdirSync(CONVO, { withFileTypes: true })
     .filter(d => d.isDirectory() && /^\d{4}-\d{2}$/.test(d.name))
@@ -47,10 +52,13 @@ export function buildPosts() {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = process.argv[2] || 'posts.json';
   const posts = buildPosts();
-  writeFileSync(out, JSON.stringify(posts) + '\n');
   const dir = dirname(out);
   mkdirSync(dir, { recursive: true });
-  for (const p of posts) writeFileSync(join(dir, `${p.id}.md`), rawBody(p.path));
-  const hidden = posts.filter(p => p.unlisted).length;
-  console.log(`${out}: ${posts.length - hidden} listed, ${hidden} unlisted sessions, raw markdown as <id>.md`);
+  writeFileSync(out, JSON.stringify(posts) + '\n');
+  for (const p of posts) {
+    writeFileSync(join(dir, `${p.id}.md`), rawBody(p.path));
+    if (p.opt) writeFileSync(join(dir, `${p.id}.opt.md`), rawBody(p.opt));
+  }
+  const hidden = posts.filter(p => p.unlisted).length, distilled = posts.filter(p => p.opt).length;
+  console.log(`${out}: ${posts.length - hidden} listed, ${hidden} unlisted sessions, ${distilled} distilled; raw markdown as <id>.md, distilled as <id>.opt.md`);
 }
