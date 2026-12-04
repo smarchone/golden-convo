@@ -6,7 +6,7 @@ Landing zone for golden sessions: conversations with agents worth keeping. Captu
 convo/<YYYY-MM>/
   <YYYY-MM-DD>-<slug>.md     frontmatter (why, provenance, labels) + full text of every turn
 convo-opt/<YYYY-MM>/
-  <YYYY-MM-DD>-<slug>.md     the digest: a short read synthesized from the transcript of the same id (optional)
+  <YYYY-MM-DD>-<slug>.md     the same conversation distilled for reading: fewer, tighter turns (optional)
 index.json                   whitelist: the session paths the site publishes
 index.html                   the site: renders the .md files in the browser
 tools/build-posts.mjs        writes posts.json (each listed session's frontmatter) at deploy time
@@ -26,10 +26,10 @@ Preview locally with `npm install` once, then `npm run dev`, and open `http://lo
 
 Agents can read a post as plain markdown at `<id>.md`, the browser link without the `#` and with `.md` added (for example `https://smarchone.github.io/golden-convo/2026-10-15-storyboard-as-a-new-medium-abstract-stories-dire.md`): the turns only, without frontmatter, built at deploy time for every session, listed or not. A server never sees what follows a `#`, so the browser link can't return markdown itself.
 
-## Digests
+## Distilled conversations
 
-A session can have a digest beside it at `convo-opt/<YYYY-MM>/<id>.md`: a short read written for a person, derived from the transcript and checked against it. `/golden` writes it from the extracted transcript, and its `--verify-opt` check confirms that every blockquote is verbatim in the transcript and every `[tN]` cite is a real turn. It then stamps the transcript's sha256 into the digest's frontmatter (`source_sha256`), so a digest whose transcript later changes can be spotted. `derived_from` names the transcript.
+A session can have a distilled version beside it at `convo-opt/<YYYY-MM>/<id>.md`. It is the same conversation in fewer, tighter turns, written for a person who wasn't there and derived from the transcript. The user's words stay verbatim (cut with `…`); replies are condensed; every turn ends with the transcript turns it came from (`[t4]`, `[t4–t7]`). `/golden` writes it from the extracted transcript, and its `--verify-opt` check enforces those rules, then stamps the transcript's sha256 (`source_sha256`) so a stale one can be spotted. `derived_from` names the transcript.
 
-The transcript stays the source of truth, and every existing link still opens it: `#<id>`, `#<id>-t4` and `<id>.md` are unchanged. The digest adds two links: `#<id>/opt` in the browser (the post shows a Transcript | Digest switch, and each `[t4]` cite opens that turn) and `<id>.opt.md` for agents. A digest doesn't list a session: listing still follows `index.json`, and a digest with no transcript of the same id is ignored. Sessions without one look exactly as before.
+The transcript stays the source of truth, and every existing link still opens it: `#<id>`, `#<id>-t4` and `<id>.md` are unchanged. The distilled version adds two links: `#<id>/opt` in the browser (the post shows a Transcript | Distilled switch, and each `t4` chip opens that turn) and `<id>.opt.md` for agents. It doesn't list a session: listing still follows `index.json`, and a distilled file with no transcript of the same id is ignored. Sessions without one look exactly as before.
 
 `.nojekyll` stops GitHub Pages from converting the `.md` files to HTML.

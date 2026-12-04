@@ -3,8 +3,8 @@
 // emitted with `unlisted: true`, so its #id link still opens while the index leaves it out.
 // Fails on a listed path that is missing or has no frontmatter; an unlisted file with broken frontmatter is skipped.
 // It also writes <id>.md next to the output (the same id as the #<id> link): each session's markdown without its frontmatter, a plain URL for agents.
-// A session with a digest (convo-opt/<YYYY-MM>/<id>.md, synthesized from the transcript) gets opt: <path>, opened at #<id>/opt,
-// and its digest is written as <id>.opt.md. Digests never add sessions: one without a transcript in convo/ is ignored.
+// A session with a distilled version (convo-opt/<YYYY-MM>/<id>.md: the same conversation in fewer, tighter turns) gets
+// opt: <path>, opened at #<id>/opt, and it is written as <id>.opt.md. It never adds a session: one without a transcript is ignored.
 // Usage: node tools/build-posts.mjs [out]   (npm install first, for js-yaml). tools/serve.mjs reuses buildPosts().
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -25,7 +25,7 @@ function post(path) {
 
 // Every convo/<YYYY-MM>/<file>.md in the repo.
 const CONVO = 'convo';
-// The digest that sits beside a session: convo/2026-12/x.md -> convo-opt/2026-12/x.md
+// The distilled version that sits beside a session: convo/2026-12/x.md -> convo-opt/2026-12/x.md
 export const optPath = path => path.replace(/^convo\//, 'convo-opt/');
 function sessionFiles() {
   return readdirSync(CONVO, { withFileTypes: true })
@@ -59,6 +59,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(join(dir, `${p.id}.md`), rawBody(p.path));
     if (p.opt) writeFileSync(join(dir, `${p.id}.opt.md`), rawBody(p.opt));
   }
-  const hidden = posts.filter(p => p.unlisted).length, digests = posts.filter(p => p.opt).length;
-  console.log(`${out}: ${posts.length - hidden} listed, ${hidden} unlisted sessions, ${digests} digests; raw markdown as <id>.md, digests as <id>.opt.md`);
+  const hidden = posts.filter(p => p.unlisted).length, distilled = posts.filter(p => p.opt).length;
+  console.log(`${out}: ${posts.length - hidden} listed, ${hidden} unlisted sessions, ${distilled} distilled; raw markdown as <id>.md, distilled as <id>.opt.md`);
 }
