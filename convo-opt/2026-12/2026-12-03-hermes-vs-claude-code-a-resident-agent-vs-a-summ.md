@@ -142,3 +142,16 @@ The Stop hook fires on every stop, so it needs a threshold and a "already drafte
 **CEO:** A recursive harness is different in **what gets rewritten**. Hermes rewrites the *notebook* (skills, memory) and gets better for you. A recursive harness (Darwin Gödel Machine, SICA) rewrites the *loop itself* (code, tools, prompts) across generations, selected by a benchmark, and gets better in general. Without a grader you trust, that isn't evolution, just drift, which is why Hermes stays at the data layer.
 
 [t20, t22]
+
+<!-- golden:questions -->
+## Think on it
+
+Claude Code is a coding agent you open in a repo; Nous Research's Hermes lives on a server, always reachable, and writes its own skills. This conversation compares the two.
+
+- What's the difference between a tool you pick up and an agent that lives on a server? [t1–t2]
+- If no model weights change, how does Hermes "learn"? [t3–t4, t17–t18]
+- What goes wrong when an agent saves a lucky run as a skill? [t4, t18]
+- If "always on" doesn't mean always thinking, what does Hermes mean by it? [t5–t8]
+- Why is a personal agent with a real shell the wrong choice for a customer chatbot? [t11–t16]
+- How can Claude Code draft skills from sessions while you stay the editor? [t19–t22]
+- How is an agent rewriting its notes different from rewriting its own loop? [t21–t22]

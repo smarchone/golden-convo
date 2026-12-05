@@ -278,3 +278,17 @@ we have yet to decide on the viz layer.
 **Architect:** The real decision is who makes the page. **Code rendering from `snapshot.json`** is deterministic and makes the filter and tone dial real features, but finding wording must come from templates or stored variants. **Model-written HTML** is richer and easier to start, but pages drift and the dial becomes a prompt. I'd recommend code: it matches "reports are pure functions of the snapshot".
 
 [t60]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: dcore, a tool that turns a debate transcript into a structured snapshot, then three reports: progress, critique and accountability. This conversation designs the model and how the skill is organized.
+
+- How can an accountability report be blunt about speakers and still be fair? [t1–t4]
+- A transcript shows actions, not intent: why leave speakers' motives out? [t2, t4, t5–t8]
+- Why should the snapshot hold only what the three reports need? [t11–t16]
+- How can "the moderator didn't steer toward X" be checkable rather than opinion? [t17–t24]
+- Why build the ideal version of the debate before reading the real one? [t25–t28]
+- Why track questions separately from claims, so dodges become visible? [t29–t32]
+- Why should reports read snapshot fields, never the conversation's format? [t33–t46]
+- Why should code draw the report page, not the AI model? [t59–t60]

@@ -64,3 +64,15 @@ What to do:
 It flips to build for air-gapped/on-prem, sub-5ms p99, or if data infra is your product. Revisit past ~$300k/yr or once you have a platform team.
 
 [t8]
+
+<!-- golden:questions -->
+## Think on it
+
+Two build-or-buy calls for a 60-person company: product analytics (Mixpanel) and event streaming (Kafka). Both come down to engineer time, not subscription price.
+
+- Mixpanel costs $35k a year and servers $24k: why does building still cost more? [t4, t6]
+- Why is the dashboard, not the database, the hard part of homemade analytics? [t4, t6]
+- If you buy Mixpanel, why are years of locked-in event history the real risk? [t4, t6]
+- How does sending events to your own storage first keep you free to leave? [t4, t6]
+- For Kafka, why choose between managed services rather than run it yourself? [t7–t8]
+- When is Confluent worth about $120k a year more than AWS's managed Kafka? [t8]

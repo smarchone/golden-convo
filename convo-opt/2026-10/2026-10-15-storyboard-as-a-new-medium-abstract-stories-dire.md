@@ -138,3 +138,16 @@ Using real names in marketing is a right-of-publicity problem; plan for "in the 
 **Architect:** A mod is a skill whose output is the scene grammar, its only contract with the core. That gives a built-in quality check: render a standard set of stories through each new mod and score how far it lands from the others. Distinctiveness is the score, not polish.
 
 [t12, t14]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a storyboard engine where swappable "director" mods decide how to tell a story, drawn as simple stick figures. This conversation shapes it into a new way to share stories.
+
+- If one script can be told by many directors, why is the director the product? [t1–t2]
+- Why could stick figures leave more room for imagination than realistic art? [t3–t6]
+- With stick figures, why does choosing which moments to show become the hard part? [t4, t6]
+- Why do "same story, new director" and "same director, new story" make stories remixable? [t7–t8]
+- Text-to-comic tools already exist: what is still unclaimed? [t9–t10]
+- How can stick figures still show Tarantino's style versus Wes Anderson's? [t11–t14]
+- How do you stop AI-generated director mods from all sounding the same? [t12, t14]

@@ -92,3 +92,15 @@ return new Response(stream, { headers: { "content-type": "text/event-stream" } }
 **CEO:** The real limit is neurons, not bandwidth: roughly turns per day times tokens in your trimmed window. Neuron cost varies a lot by model, so an 8B model gives far more turns than a 70B one.
 
 [t8]
+
+<!-- golden:questions -->
+## Think on it
+
+A senior engineer wants to host a small AI chat app on Cloudflare's free plan, without saving chats. This conversation maps which Cloudflare pieces it needs and where the free limits bite.
+
+- Is a chat app with a system prompt just a thin proxy in front of a model? [t1–t2]
+- Why do Cloudflare's free AI tokens mean open models like Llama, not Claude or GPT? [t2]
+- If chats can vanish on refresh, why keep history in the browser instead of a database? [t3–t6]
+- Why do input tokens grow every turn when the browser resends the whole chat? [t4, t6]
+- Why does a public chat endpoint need rate limits when it spends your quota? [t4, t6]
+- Why do you hit the daily AI allowance long before any bandwidth limit? [t7–t8]

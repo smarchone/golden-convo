@@ -76,3 +76,15 @@ They communicate two ways. In **group chats** (2–6 bots) they pass work, assig
 xAI has published no team roadmap, but keeps shipping: a manager bot pattern ("Chief of Staff" routing to specialists), and **Team Bots** (public beta, Sept 28, 2026), one bot shared by a team with shared plugins, logins and memory. Still undocumented: how handoffs are structured, and safeguards between bots (disagreement, loops, budgets, permissions).
 
 [t12, t14, t16]
+
+<!-- golden:questions -->
+## Think on it
+
+Grok Bot is xAI's beta agent: named bots that work on their own cloud computer, logged in as you, even with your laptop closed. This conversation looks at what it suits.
+
+- If a bot works overnight, why must the brief say where it should stop and ask? [t3–t8]
+- Once a bot is logged in as you, why are approval prompts your only safety net? [t6, t8]
+- Why can one bot on a bad website reach the bank login of another bot? [t6, t8]
+- Why is a simple nightly data copy better done by a cron job than a bot? [t6, t8]
+- Why is Grok Bot a teammate for chores rather than a coding partner? [t9–t10]
+- Why should bots hand off detailed work through files, not chat messages? [t11–t16]

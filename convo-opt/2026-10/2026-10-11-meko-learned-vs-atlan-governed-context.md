@@ -201,3 +201,15 @@ learned (cheap, broad, unreliable)  ──promotion/certification──▶  gove
 A reasonable rule: governed wins on definitions and policy, learned wins on "what did we try last time". Neither vendor documents how they'd resolve a conflict.
 
 [t28, t30, t32]
+
+<!-- golden:questions -->
+## Think on it
+
+Meko is Yugabyte's new data service for AI agents: memory, knowledge, chats and traces behind one endpoint. This conversation unpacks its strategy and compares it with Atlan.
+
+- If teams of agents fail on shared state, what should a database company sell them? [t1–t2]
+- Is Meko really selling an API, or a new way to sell database usage? [t3–t8]
+- Meko wraps the open-source memory library mem0: what does it add? [t9–t12]
+- Stitching it yourself takes a weekend: why do the extras take months? [t13–t16]
+- How do raw agent chats become facts the whole team can search? [t21–t26]
+- How is what agents learned different from what a company certified as true? [t27–t32]

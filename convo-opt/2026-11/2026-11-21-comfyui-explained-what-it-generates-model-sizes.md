@@ -98,3 +98,16 @@ why does it not use the mainstream models like chatgpt or anthropic ?
 It does a different job. ComfyUI is a diffusion/media engine working on latent, pixel and audio tensors; ChatGPT and Claude are cloud chat LLMs. Its core idea is running downloadable weights on your own hardware, and proprietary LLMs have no local weights. They still fit at the edges: open LLMs (Gemma, Qwen3) run inside the graph, and an LLM can drive ComfyUI from outside through Comfy Agent or Comfy MCP.
 
 [t16]
+
+<!-- golden:questions -->
+## Think on it
+
+ComfyUI is a free tool for building image, video, audio and 3D generation pipelines on your own computer. This conversation sorts out what it makes and where it stops.
+
+- If ComfyUI isn't a model, why do you download separate model files to use it? [t1–t4]
+- Why can a full video setup in ComfyUI need 20 to 60 GB of disk? [t2, t4]
+- Without a strong graphics card, how can ComfyUI still run, through cloud or paid APIs? [t5–t6]
+- In plain words, what can ComfyUI make: pictures, video, music, 3D, text? [t8–t12]
+- Why does saving the recipe inside each image keep comic characters consistent? [t8–t12]
+- Why does ComfyUI suit comics and short clips, but not open-world games? [t13–t14]
+- Why can't ChatGPT or Claude run inside ComfyUI? [t15–t16]

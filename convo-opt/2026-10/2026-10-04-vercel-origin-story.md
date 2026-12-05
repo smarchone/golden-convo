@@ -47,3 +47,15 @@ vercel
 **Today.** Turborepo, the AI SDK and v0 (AI UI generator that deploys to Vercel) sit on top; competitors include Netlify, Cloudflare, Amplify, Render, Railway, Fly.io and self-hosted Next.js. $300M Series F (Sept 2025) at $9.3B, and a reported ~$340M revenue run-rate by March 2026.
 
 [t2]
+
+<!-- golden:questions -->
+## Think on it
+
+Vercel, started in 2015 as ZEIT, turns a git push into a live website. This conversation tells how it began and the choices that shaped it.
+
+- Why was putting a JavaScript app online harder than dropping a PHP file on a server? [t2]
+- Why let the Next.js framework decide which servers and caches to create? [t2]
+- Why give every single deploy its own permanent URL? [t2]
+- If production is just a pointer to one build, why is rollback instant? [t2]
+- Netlify shipped git deploys first: why did owning Next.js matter more? [t2]
+- What does Vercel give up: long-running servers, its own database, predictable bills? [t2]

@@ -69,3 +69,15 @@ more
 | Over-scripted fatigue (2023): engineers memorized the clue sequence | Drills need non-determinism, false leads and noise |
 
 [t4]
+
+<!-- golden:questions -->
+## Think on it
+
+Uptime Labs is a flight simulator for on-call engineers: practice outages against fake systems. This conversation covers why it exists and what it learned.
+
+- Pilots train in simulators: why do engineers learn outages during real ones? [t2]
+- If outages fail on people, not dashboards, what should engineers practise? [t2]
+- Why fake the systems instead of breaking a customer's test environment? [t2, t4]
+- Why score how engineers communicate, not just whether the bug got fixed? [t2, t4]
+- Once engineers memorize the clues, why do drills need random false leads? [t4]
+- Why must a fake dashboard look exactly like Datadog or Grafana? [t4]

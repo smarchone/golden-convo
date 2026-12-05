@@ -86,3 +86,15 @@ pi wins on token-level control, context cost, vendor independence, "the agent wr
 (OpenAI, Google and AWS details are from memory and unchecked.)
 
 [t6]
+
+<!-- golden:questions -->
+## Think on it
+
+pi is a deliberately tiny, open-source coding agent with four tools and a short prompt. This conversation traces how it grew and compares it with agent SDKs and hosted agents.
+
+- Why build a coding agent with only four tools: read, write, edit and bash? [t1–t4]
+- Why do sub-agents and plan mode live as add-on extensions, not in pi's core? [t2, t4]
+- Why did pi grow from a personal command-line tool into a platform with a server? [t2, t4]
+- Why are "who writes the agent loop" and "who runs it" separate choices? [t5–t6]
+- What do you give up with pi: built-in safety, ready-made sub-agents, a stable API? [t6]
+- If hosted agents win on operations, not intelligence, what would a hosted pi sell? [t6]

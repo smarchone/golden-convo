@@ -30,3 +30,14 @@ It's fuzzy by design: HLL has ~1–2% error, the window lags up to a minute, and
 **The two-tier trick:** the public count is cheap and approximate; the creator dashboard runs a separate batch job over the raw heartbeat log (Kafka → warehouse) hours later for billable, exact-ish numbers. Realtime and correctness are separate systems on purpose.
 
 [t2]
+
+<!-- golden:questions -->
+## Think on it
+
+Twitch shows a live viewer count on every stream. This conversation explains how that number is made for millions of viewers, and why it's an estimate.
+
+- Why doesn't Twitch count viewers by their open connections? [t2]
+- How can a player pinging every 30 seconds stand in for one viewer? [t2]
+- How does a HyperLogLog sketch count 500,000 distinct viewers in a few kilobytes? [t2]
+- Why does a viewer who closed the tab keep counting for about 90 seconds? [t2]
+- Why is the public count fuzzy, while the creator's billing numbers are exact? [t2]

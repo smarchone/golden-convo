@@ -73,3 +73,15 @@ One heartbeat: wake → budget check → lock the issue → build context from r
 It doesn't provide intelligence, judgment about quality, or real cost limits on flat-rate plans. To operate it: design the workflow first and route it through the org chart, keep handoffs in tickets, use numeric gates, never let the producer grade its own work, kill empty wakes, push approvals to Slack (your approval speed caps throughput), and start with a CEO plus two or three workers.
 
 [t6, t8]
+
+<!-- golden:questions -->
+## Think on it
+
+Paperclip is an open-source tool that runs AI coding agents as a company, with an org chart, tickets and budgets. This conversation looks for who gets real value from it.
+
+- Why could nobody show revenue from a business run by Paperclip agents? [t1–t4]
+- Why did a trading-research setup work, with a numeric test rejecting nearly every idea? [t2, t4]
+- Why did an open-ended bookkeeping job keep creating tasks instead of finishing? [t2, t4]
+- If agents forget everything between runs, why must their memory live in tickets? [t5–t8]
+- What does a CEO of agents need: one board, budgets, sign-off on spending? [t6, t8]
+- Why should the agent that does the work never grade it? [t8]

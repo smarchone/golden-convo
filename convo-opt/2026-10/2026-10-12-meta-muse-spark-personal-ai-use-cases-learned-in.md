@@ -49,3 +49,15 @@ Not yet covered: Muse Glimmer (reportedly open-weight and on-device, *unverified
 Your turn: you want an offline, on-phone app that reads meal photos. Which Muse model do you use, and what do you give up compared with shot 2?
 
 [t4, t6]
+
+<!-- golden:questions -->
+## Think on it
+
+Muse Spark is Meta's closed AI model behind Meta AI in its apps and smart glasses. This conversation walks through its launch examples, as Meta itself describes them.
+
+- Why does Meta's assistant start from your camera rather than a text box? [t4, t6]
+- Why does a fitness question come back as an interactive muscle map, not text? [t4, t6]
+- What can Meta's AI do with your group chats and Marketplace that rivals can't? [t4, t6]
+- How does an assistant on smart glasses talk you through fixing a dishwasher? [t4, t6]
+- Why is Muse Spark weak at coding and closed to developers? [t4, t6]
+- To read meal photos offline on a phone, what would you give up? [t4, t6]

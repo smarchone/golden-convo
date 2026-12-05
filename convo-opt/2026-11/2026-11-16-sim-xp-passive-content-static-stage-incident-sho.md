@@ -194,3 +194,16 @@ playbook.json ──(you have this)
 **Architect:** The one part nobody can sell you is stage 4's component kit. Build it once by hand, frame-driven, porting v3's visuals. Keep uploads private by default: that's your quality gate.
 
 [t20]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: simulated experience for engineers, somewhere between theory and practice, like pilot training. This conversation finds what people would pay for and designs a pipeline for short outage videos.
+
+- If a full simulator is too hard to build, what can watching a replayed outage teach? [t1–t2]
+- Why won't people pay to learn unless it gets them hired or ranked? [t3–t4]
+- In a chat simulation, how do you stop the AI agreeing with everything you do? [t5–t6]
+- If every video has the same structure, why should the AI write data, not video code? [t7–t8]
+- Why does a hand-made kit of graphics look better than AI-drawn ones? [t9–t14]
+- Why can a falling latency graph grip an engineer like a sliding train grips anyone? [t15–t18]
+- With no tool that makes outage videos, why build your own on Remotion? [t19–t20]

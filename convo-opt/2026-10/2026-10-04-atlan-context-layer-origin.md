@@ -52,3 +52,15 @@ atlan context layer
 **Caveat:** usage numbers (8B context reads in 90 days, "5× accuracy", 400+ enterprises) come from Atlan's own material and haven't been independently checked.
 
 [t2]
+
+<!-- golden:questions -->
+## Think on it
+
+Atlan, a data catalog company, now sells a "context layer": a company's knowledge about its data, served to AI agents. This conversation traces where the idea came from.
+
+- If every company uses the same AI models, what makes one company's agents better? [t2]
+- Why did company AI pilots stall when the models turned out to be easy? [t2]
+- Atlan already held definitions and data lineage: why couldn't agents use them? [t2]
+- What goes wrong when each agent keeps its own copy of business definitions? [t2]
+- Why did old data catalogs turn into documentation graveyards? [t2]
+- Why let agents draft the definitions, but have humans sign them off? [t2]
