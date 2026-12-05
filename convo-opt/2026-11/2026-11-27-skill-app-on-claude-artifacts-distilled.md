@@ -84,3 +84,16 @@ Built, published and synced. What the build taught:
 - **Open:** the UI files are a copy, because the allowlist excludes the stylesheet, so UI fixes in the existing app won't reach the PoC.
 
 [t13]
+
+<!-- golden:questions -->
+## Think on it
+
+Claude artifacts can now be installed as desktop apps. This conversation tries rebuilding a skill-based conversation app as an artifact, and learns what that platform allows.
+
+- If the web page sends the prompt to Claude, why can't the skill stay secret? [t1–t3]
+- Why does each Claude call bill the person viewing, not the app's owner? [t1–t3]
+- Why build a separate proof of concept instead of porting the whole app? [t4–t7]
+- Why can't people outside your organization save votes in an artifact? [t5, t7]
+- Why does resending the whole chat every turn run into a 256 KB limit? [t8–t11]
+- If no script can write the artifact's database, how do skill updates get in? [t9, t11]
+- What broke when browser pop-ups and storage didn't behave as usual? [t12–t13]

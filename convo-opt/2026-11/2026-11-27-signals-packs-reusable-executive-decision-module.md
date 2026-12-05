@@ -182,3 +182,16 @@ Yes, and it's crowded.
 **For signals:** a general learning layer is becoming a commodity, so don't build one, and "gated" alone is no longer unique. What's open is the executive level: roles, conflict checks against stored decisions, reusable packs. They learn what happened; signals decides what should hold. **Use dreaming as an input**: a dream pass over sessions proposes decisions and learnings into the `/signals update` review, and signals stays the gate and source of truth.
 
 [t30]
+
+<!-- golden:questions -->
+## Think on it
+
+Signals is the user's decision layer for coding agents: it stores executive decisions and checks the build against them. This conversation compares rivals, then explores learnings, decision packs and money.
+
+- Lockstep also stores decisions: why is where decisions come from the clearest difference? [t1–t4]
+- Should lessons from failures become memory, without flooding it with trivia? [t5–t6]
+- Why might "SQLite was fine" hold for one project but not another? [t6]
+- How could a hook before every edit show the agent which decisions apply? [t7–t10]
+- If signals is open source, what can you charge for that a fork can't copy? [t15–t18]
+- How is a pack of decisions different from a skill or documentation? [t19–t22]
+- Why be the decision layer every software factory plugs into, rather than a factory? [t25–t30]

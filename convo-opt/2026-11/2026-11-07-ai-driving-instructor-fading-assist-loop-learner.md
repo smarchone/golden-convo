@@ -96,3 +96,16 @@ WDYT ?
 **Sharpest question:** who defines "correct" for each moment: you, real instructors, or the agent learning from experts? That decides how fast you add lessons.
 
 [t12, t14]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: an AI instructor that coaches beginners on home driving simulators, with replays and overlays. This conversation finds a business in Indian driving schools and shapes the core learning loop.
+
+- AI coaches exist for sim racing: why does nobody coach road beginners? [t3–t6]
+- Why does instant rewind in traffic force you to build your own simulator? [t4, t6]
+- In India, with many learners and few instructors, why sell to driving schools? [t7–t10]
+- Why is replaying a mistake with an AI overlay easier to build than rewinding it? [t8, t10]
+- Why measure whether students need fewer real-car hours to pass? [t10]
+- Why must the coaching help fade until you pass with it switched off? [t11–t14]
+- Who decides what "correct" driving looks like for each moment? [t12, t14]

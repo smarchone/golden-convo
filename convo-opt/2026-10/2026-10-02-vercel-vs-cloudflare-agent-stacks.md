@@ -107,3 +107,16 @@ The irony: two decisions made to run a CDN better, isolates and per-entity actor
 Dates before 2026 are from memory and may be off by a year.
 
 [t6]
+
+<!-- golden:questions -->
+## Think on it
+
+A curious engineer explores Vercel and Cloudflare: their core ideas and the AI agent tools each now offers. It ends with how Cloudflare's edge computing grew into an agent platform.
+
+- How does your code itself tell Vercel which servers and caches to create? [t1–t2]
+- An AI agent waits 95% of the time: why does that break normal serverless functions? [t2]
+- To run customer code on every server, why did Cloudflare use the browser's lightweight sandboxes? [t3–t4]
+- If code runs everywhere, where does each chat room's or user's data live? [t4]
+- How did Vercel and Cloudflare reach AI agents from opposite starting points? [t4]
+- Why did each new Cloudflare product fix the limit of the one before? [t5–t6]
+- When did "edge" stop meaning closest to the user, and start meaning the right place? [t6]

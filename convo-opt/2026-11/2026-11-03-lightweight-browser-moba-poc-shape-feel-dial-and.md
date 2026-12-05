@@ -128,3 +128,15 @@ do some research for any existing core available that we can make use for our we
 **CEO:** POC stack: Three.js or Phaser, Colyseus, TypeScript everywhere. Add Nakama only when you need accounts and matchmaking at scale.
 
 [t10]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a Dota-like game that runs in a web browser and still feels engaging. This conversation shapes a small first version and checks what tools exist.
+
+- Why aim for 12-minute browser matches instead of a shrunken 45-minute Dota? [t1–t2]
+- Why does network lag matter more than graphics in a game about aiming spells? [t2]
+- Why start with one lane, two players a side and four heroes? [t3–t6]
+- Why should a dial between combat and strategy change numbers, not code? [t4, t6]
+- Why would matching Dota's depth take 100+ people and ten years? [t7–t8]
+- With no ready-made game core, why is the networking code the part you must write? [t9–t10]

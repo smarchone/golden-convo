@@ -41,3 +41,15 @@ There's no public breakdown of *"How a single leaf can stop a train"*, so this i
 The script, the diagrams and exact word-sync carry most of the quality. Even simple 2D diagrams look like a series once pacing, voice and visual grammar are fixed in a shared template.
 
 [t2, t4]
+
+<!-- golden:questions -->
+## Think on it
+
+A YouTube channel makes educational Shorts that all look and feel the same. This conversation reconstructs how an AI pipeline could make one, about how a leaf can stop a train.
+
+- Why do all the channel's Shorts feel alike, when only the content changes? [t2, t4]
+- Why does the research agent hand over concrete facts, like a wheel touching rail on a coin-sized patch? [t2, t4]
+- How does each line of the script get tagged with the visual it needs? [t2, t4]
+- How does word-level timing make a diagram appear exactly when "5p coin" is spoken? [t2, t4]
+- Why do mechanism shots get coded diagrams, while mood shots get generated video? [t2, t4]
+- Which carries the quality: the script, the diagrams, or the exact word sync? [t2, t4]

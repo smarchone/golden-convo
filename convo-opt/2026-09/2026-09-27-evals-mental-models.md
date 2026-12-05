@@ -125,3 +125,16 @@ And yes, it's becoming standard. The `skill-creator` skill does two kinds:
 People write them when a skill is shared or used heavily, replaces something important, or the model gets upgraded; the with/without comparison shows which parts a newer model no longer needs.
 
 [t12, t14]
+
+<!-- golden:questions -->
+## Think on it
+
+Evals for AI agents are often described as question-and-answer pairs. This conversation builds better mental models: agent evals, evals in production tools like Langfuse, and evals for skills.
+
+- If an agent takes actions, why check the world's final state instead of its answer? [t1–t2]
+- Why can 90% success on one try drop to 60% when it must succeed 5 times running? [t2, t6]
+- In production with no answer key, how does a user complaint become a test? [t3–t4]
+- Why check an AI judge against human labels before trusting its scores? [t4]
+- How does pasting the right document in by hand show whether retrieval or the model failed? [t7–t10]
+- Why can better retrieval scores still make the whole agent worse? [t8, t10]
+- Since a skill loads only when Claude picks it, why test its description most? [t11–t14]

@@ -78,3 +78,15 @@ Coding agents are the main use case: about 80% of turns (reading, searching, edi
 The VFS joins a Sandbox either as a live FUSE mount at `/workspace` or by on-demand sync (`remote-exec`). Either way, files survive container restarts and sleep.
 
 [t20, t22, t24, t26]
+
+<!-- golden:questions -->
+## Think on it
+
+Cloudflare's Agents SDK runs each AI agent as a Durable Object: a small stateful server that sleeps when idle. This conversation compares it with other SDKs and explains Cloudflare's two ways to run code.
+
+- Why does an agent that sleeps with its own database cost nothing while waiting? [t1–t4]
+- Hosting another SDK elsewhere, why must you rebuild storage, messaging and timers yourself? [t2, t4]
+- Why use a Durable Object for live chats, but Workflows for multi-day jobs? [t7–t12]
+- Why does Cloudflare offer two places to run code: Computer and Sandbox? [t13–t18]
+- Why can a coding agent do 80% of its work without starting a container? [t20–t26]
+- How do an agent's files survive when the Sandbox container sleeps? [t20–t26]

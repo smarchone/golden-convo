@@ -285,3 +285,16 @@ Claude never remembers anything; your page turns stored data back into context e
 **Still unknown.** `db` quotas, export, region and retention; where the desktop cache lives; whether skills will ever reach artifacts directly.
 
 [t40]
+
+<!-- golden:questions -->
+## Think on it
+
+Claude artifacts are pages Claude writes, now installable as desktop apps, with storage, AI calls and connectors built in. This conversation works out how they run and how to build skill-driven apps on them.
+
+- If a skill is an app without a screen, what does an artifact add? [t1–t10]
+- Where does an artifact's data live: the browser, the page itself, or Claude's database? [t11–t14]
+- Why does the same artifact get different powers on web, desktop and phone? [t15–t16]
+- Why does an artifact call connectors itself, using the viewer's own login? [t17–t20]
+- Since each AI call remembers nothing, why must the page rebuild the chat every turn? [t31–t36]
+- Why can't a shared artifact run a full AI agent? [t33–t36]
+- Why does "the code's author isn't the account it runs on" explain all of this? [t37–t40]

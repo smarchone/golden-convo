@@ -143,3 +143,16 @@ also sessions are scattered. … hosting a conversational agent solves the frict
 ```
 
 [t26, t28, t30]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a platform where people host their AI skills as web apps anyone can use without installing, and share the conversations as posts. This conversation tests the moat and sharpens the product.
+
+- If anyone can already chat with a prompt in a Custom GPT, where is the moat? [t1–t4]
+- Why does a conversation need an arc, distinct voices and a conclusion to work as a post? [t2, t4]
+- What changes if every skill gets its own web address, like an app? [t5–t8]
+- Why wait on paid private skills until free ones bring people in? [t9–t12]
+- Why will one great shared result bring visitors when a directory of apps won't? [t13–t18]
+- Why are skills you think with and skills that do work two different products? [t19–t24]
+- What would a chat screen built around human attention look like? [t25–t30]

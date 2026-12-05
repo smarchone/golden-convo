@@ -93,3 +93,16 @@ The proxy itself was rewritten twice: nginx + Lua, then Pingora and FL2 in Rust.
 **The common thread:** what makes Cloudflare cheap and fast (every service on every server, changes everywhere in seconds) is what turns bugs into global outages. Every major outage has been shared fate.
 
 [t4]
+
+<!-- golden:questions -->
+## Think on it
+
+Cloudflare started in 2010 as a free proxy in front of websites and became a global network for security and computing. This conversation tells its story and its biggest outages.
+
+- If you already know who the spammers are, why not block them before they reach a site? [t2]
+- Why would a security company give its product away free? [t2]
+- Why ask customers to hand over their whole DNS instead of one record? [t2]
+- Why run every service on every server, and what does that do to an attack? [t2]
+- How did a website shield grow into running code and replacing company VPNs? [t3–t4]
+- Should one infrastructure CEO decide which websites stay online? [t4]
+- Why does the design that makes Cloudflare fast also turn one bug into a global outage? [t4]

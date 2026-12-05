@@ -145,3 +145,15 @@ Against that ladder: Mem0 jumps straight to tiny layer-4 facts and drops layer 1
 So the design choice is **when to distill: at ingest (wiki) or at activation (Forte)**. The brain already follows Forte: `/brain <link>` is layer 1, a recall session is the revisit, a golden note is layer 4. The gap is that layers 2–3 have no home. An agent could bold and highlight the saves just before a recall session, leaving you only layer 4, which needs your judgment.
 
 [t12]
+
+<!-- golden:questions -->
+## Think on it
+
+Tacit, Karpathy's LLM Wiki, Mem0 and Yugabyte's Meko are all called "memory" but do different jobs. This conversation compares them, and second-brain note-taking.
+
+- Why do these memory tools differ most in who reads the memory back: you or an agent? [t1–t6]
+- What's the difference between compiling notes into understanding and fetching stored facts? [t5–t6]
+- Is a second brain for recalling facts, or for producing new work? [t7–t8]
+- If saving and indexing are plumbing, why does how you use memory decide each tool's purpose? [t9–t10]
+- Why do memory systems that write back after use improve, while others just pile up? [t10]
+- Should you summarize a note when you save it, or only when you come back to use it? [t11–t12]

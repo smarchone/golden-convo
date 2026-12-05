@@ -95,3 +95,16 @@ Checks: required fields, no gaps or overlaps in bands, plausible rates (catches 
 Review time is the cost, not the model, so use Opus. Add a layout parser when scans fail checks, a second extraction pass when errors slip through, and statement back-testing as soon as you have statement data (the biggest accuracy gain). Before building, hand-label 20 real documents (contracts, override schedules, a few scans and XLS) and score field-level accuracy: about a day and under $10.
 
 [t6]
+
+<!-- golden:questions -->
+## Think on it
+
+Insurance carriers publish commission rules as PDFs, scans and spreadsheets, and someone must turn them into rules a system can run. This conversation compares methods and sizes the simplest build.
+
+- Why is extracting commission rules harder than extracting the commission table? [t1–t2]
+- Why do almost no tools prove that no footnote or rule was missed? [t2]
+- How do merged cells and two-row headers silently swap commission rates? [t3–t4]
+- Which check catches a 1.5% rate misread as 15%? [t4, t6]
+- Why is one Claude call per document, plus code checks and a review screen, enough? [t5–t6]
+- If human review costs more than the model, why use the best model? [t6]
+- Why hand-label 20 real documents before building anything? [t6]

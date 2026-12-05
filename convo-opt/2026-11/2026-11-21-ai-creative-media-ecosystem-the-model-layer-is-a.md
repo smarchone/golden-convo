@@ -239,3 +239,16 @@ Put empties on the parts you want labelled; Blender projects them per frame with
 **Things that will bite:** colour mismatch between Blender's view transform and sRGB (bake colour into frames); dark fringes on transparent PNG edges in Chrome; frame drift unless beats convert to frames in one place only; 1–3 GB PNG sequences (use an MP4 base when you don't need transparency); and anchors behind geometry still counting as "visible" without a raycast check.
 
 [t28]
+
+<!-- golden:questions -->
+## Think on it
+
+AI now generates images, video, music, voice and 3D. This conversation maps who leads each layer, what it costs, who earns, and three ways to make short videos.
+
+- If generating clips keeps getting cheaper, where does the value in creative work go? [t1–t4]
+- Why do rerolls drive the cost of AI video more than the price per second? [t2, t4]
+- Why record the audio first, before making any visuals? [t5–t18]
+- Why does an aggregator like Higgsfield earn more than a model maker like Runway? [t8–t18]
+- Why does a reusable Blender kit give the consistency that generated video lacks? [t19–t22]
+- When should you pick generated video, Blender or Remotion? [t23–t24]
+- How can Blender render the scene and Remotion add labels, kept in sync by one spec? [t27–t28]

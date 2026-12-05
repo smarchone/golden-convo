@@ -141,3 +141,15 @@ You're right about complex workflows: fixed pipelines, conditional loops on stat
 So "simple" describes the control flow, not the capability. Claude Code is structurally the same kind of thing, a loop with tools, and does very hard work. The limit is how much you need to control the path: describe the goal and let the model find the route, and it works; dictate and guarantee the route, and it doesn't. Start with one agent, put process knowledge in skills, and anything that must happen identically every time becomes code the agent calls as a tool.
 
 [t20, t22, t24]
+
+<!-- golden:questions -->
+## Think on it
+
+Docker Agent (cagent) lets you define AI agents in a YAML file and share them through Docker registries. This conversation works out what it is and where it fits.
+
+- If an agent is just a YAML file, what does the Docker Agent program provide? [t1–t2]
+- Is Docker Agent an SDK you code against, or a ready harness like Claude Code? [t3–t10]
+- Why does Docker Agent suit research and ops helpers, but not order processing? [t11–t12]
+- Do Docker Agent's sub-agents talk to each other, or only report to a parent? [t13–t16]
+- Shipping an agent got easy: who still handles hosting, logins, logs and testing? [t14, t16]
+- Can a "simple" agent, like a data analyst, still do hard work? [t19–t24]

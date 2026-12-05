@@ -105,3 +105,16 @@ People return for the live crowd, a Wordle-style card after ("I was there with 2
 Test: 2 weeks, 30–50 people, a sunset reminder, one world a day, one "leave a word" trace. If more than ~40% still show up on day 14 unprompted, it's a habit; if it falls off after day 3, add participation before content.
 
 [t8]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a "dream machine" where people type a wish, get a world to step into, and share it instantly. This conversation tests for a moat, then looks for a culture people come back to.
+
+- Big companies already generate AI worlds: what could a startup still own? [t1–t2]
+- If generation keeps getting cheaper, is removing friction a moat or just a head start? [t3–t4]
+- Why do calm worlds plus a set of recipes end up as wallpaper? [t5–t6]
+- What turns a tool into a culture: seeing others, remixing, daily rituals? [t6]
+- Why would a live daily "pulse" at sunset bring people back? [t7–t8]
+- Why let visitors leave traces that shape tomorrow's world? [t8]
+- What day-14 return rate would prove the pulse is a habit? [t8]

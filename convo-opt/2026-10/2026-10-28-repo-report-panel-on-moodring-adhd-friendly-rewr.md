@@ -87,3 +87,14 @@ MoodRing loses on real prices and polish (brokers), on running locally (others a
 Caveat: most sources were affiliate reviews or app-store listings.
 
 [t8]
+
+<!-- golden:questions -->
+## Think on it
+
+MoodRing is a practice stock-trading app with fake money. This conversation reviews the repo as a product and looks for what makes it stand out.
+
+- Why does a carefully built trading app fail beginners when there's nothing to click? [t1–t4]
+- Why is a rules engine that AI can't overrule MoodRing's best feature? [t2, t4]
+- Does an app with an API run in the cloud, or can it stay on your laptop? [t5–t6]
+- Against free broker practice apps, why is "explains why your trade was refused" the unique part? [t7–t8]
+- Why test one screen with 5 beginners before building anything more? [t8]

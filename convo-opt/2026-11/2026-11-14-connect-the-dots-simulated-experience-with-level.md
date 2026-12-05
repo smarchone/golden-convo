@@ -179,3 +179,16 @@ its all the experience part and the learning part that matters for this to be su
 **CEO:** The experience *is* the product. If one situation doesn't make a junior say "oh, that's how seniors think," nothing else helps. Make your own war story situation #1.
 
 [t12, t14]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: "connect the dots", a game where you link scattered evidence to a hidden truth, for practice or as an interview. This conversation shapes it and finds that the debrief is the product.
+
+- What do debugging an outage, auditing a fraud and making a forecast have in common? [t1–t2]
+- With no single right answer, why grade the reasoning trail instead of the conclusion? [t2]
+- Why is ranking three live hypotheses the skill seniors have and juniors lack? [t3–t6]
+- Why does drawing lines between dots make a player's thinking gradable? [t7–t8]
+- Why pilot one hand-made pack of 5 outage puzzles with a few junior engineers? [t9–t10]
+- Why show "ghost runs" of how a senior solved the same puzzle? [t11–t14]
+- Why curate puzzles by hand before trying to write down what good taste is? [t12, t14]

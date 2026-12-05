@@ -155,3 +155,15 @@ ai definitely accelerates the content.
 **Sharpest question:** what does a senior contribute that AI *can't* generate: the fault sequence, the misleading signals, or the **decision they got wrong** and what it taught them?
 
 [t20]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a simulator where engineers gain operations experience by living through failures, instead of reading about them. This conversation surveys rivals and shapes a core engine that seniors extend with mods.
+
+- Interview sandboxes and incident drills exist: why is running a system over time still missing? [t1–t2]
+- What one behaviour shows a junior engineer now thinks like a senior? [t5–t8]
+- Why should the simulator score outcomes, and an AI judge score the reasoning? [t9–t10]
+- Why would a senior engineer spend a weekend turning their worst outage into a mod? [t11–t14]
+- Why is a flawed mod still better than having no experience at all? [t15–t18]
+- If AI drafts mods quickly, why do taste and curation become the scarce part? [t19–t20]

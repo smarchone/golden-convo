@@ -76,3 +76,16 @@ Each line answers a CEO fear and maps to a shot:
 What a skeptical CEO should ask: cost grows with the database (shot 4), the forecast is only as good as what reps log, and complex sales processes can outgrow it (shot 6). Best fit, as a rough heuristic: roughly 10–1,000 employees, a standard sales motion, and no full-time CRM admin yet.
 
 [t6]
+
+<!-- golden:questions -->
+## Think on it
+
+HubSpot sells marketing, sales and support tools to growing companies. This conversation finds what it really is underneath, and pitches it to a CEO.
+
+- Why is HubSpot really one customer database with tools on top? [t1–t2]
+- Why does one person with a work email and a Gmail become two contacts? [t2]
+- Why should product clicks go into HubSpot as summaries, not every event? [t2]
+- Why does HubSpot send emails and assign sales reps, not just store records? [t3–t4]
+- When HubSpot and Salesforce sync, who decides which one owns each field? [t2]
+- Why does "which campaign brought in last quarter's revenue?" sell HubSpot to a CEO? [t5–t6]
+- When does a company outgrow HubSpot? [t6]

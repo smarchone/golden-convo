@@ -147,3 +147,15 @@ This usually happens by accident in research code: a model predicting Monday use
 **What they share:** the app never pretends to know something it couldn't have known at that moment. When it can't be sure, it refuses rather than guesses.
 
 [t12]
+
+<!-- golden:questions -->
+## Think on it
+
+MoodRing is a local stock-trading simulator with fake money, where a forecast can only propose a trade and fixed rules decide. This conversation explains it to someone new to trading.
+
+- Why treat a model's forecast as a suggestion that fixed rules can only reject or shrink? [t1–t4]
+- Why does a fresh $10,000 practice account get capped at a $200 trade? [t2, t4]
+- Why check whether a guess makes sense before any money moves? [t5–t6]
+- After a guess passes, why check a fresh price and account limits again before buying? [t7–t8]
+- Why are buys checked by the rules but sells are not? [t9–t10]
+- What's the difference between a stale price, a late price and a guess that saw the future? [t11–t12]

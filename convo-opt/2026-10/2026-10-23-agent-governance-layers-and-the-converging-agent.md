@@ -86,3 +86,15 @@ Where it's converging:
 Open questions: will the harness standardise (if so, runtimes become a commodity), and does state live in an actor or a workflow log? Actors suit chatty agents, logs suit auditable pipelines; likely both survive. Several AWS, GKE and managed-agent dates come from secondary blogs and are approximate.
 
 [t4]
+
+<!-- golden:questions -->
+## Think on it
+
+Cloud providers are building layers to govern the AI agents companies build, and the infrastructure underneath. This conversation compares Google, AWS, Microsoft, Vercel and Cloudflare to see where they converge.
+
+- When an agent acts for a user, why must the log record both of them? [t1–t2]
+- An injected agent pays $40,000 instead of $400 with allowed tools: how is that caught? [t2]
+- Why does every vendor want to own the directory of a company's agents? [t2]
+- Agents run for hours, mostly waiting: why is the session the new unit of compute? [t3–t4]
+- Why are platforms splitting the agent from the computer it works on? [t4]
+- Why is the gateway to tools strategic while the gateway to models is a commodity? [t4]

@@ -133,3 +133,16 @@ just the simulation aspect of the above
 **Dan:** Then budget the checking explicitly, and show me which definition each fix added. If the list of definitions stops growing, the checking budget comes down.
 
 [t14]
+
+<!-- golden:questions -->
+## Think on it
+
+A conference talk argues that data should get its structure when a decision is made, not in advance, now that AI is cheap. This conversation unpacks how, and how disagreement between models finds errors.
+
+- Billing, support and compliance each mean something different by "customer": can one definition serve all? [t1–t4]
+- Why does a schema designed in advance quietly drop fields other decisions need? [t5–t8]
+- A schema is data's shape and an ontology its meaning: why does that matter? [t9–t10]
+- Why does a model checking its own work agree with its own mistake? [t13–t14]
+- Why do two models from different labs disagree right where the errors are? [t3–t4, t11–t12]
+- Why can't disagreement catch a mistake that every model shares? [t12, t14]
+- Why spend more on checking ($545) than on the first answers ($128)? [t4, t14]

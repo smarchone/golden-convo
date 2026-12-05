@@ -186,3 +186,16 @@ DISTRACTION
 ```
 
 [t24, t26]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a skill that reviews a debate like a chess engine reviews a game, showing where the debaters could have made progress. This conversation defines progress and simplifies the model.
+
+- In a debate, what counts as progress: agreement, a proof, an agreed experiment? [t1–t4]
+- Why does getting clear on a disagreement count as progress, even with no agreement? [t5–t8]
+- Why judge missed chances per topic thread, since a debate runs several at once? [t9–t12]
+- If a dodge happens to help the debate, why still log it against the dodger? [t10, t12]
+- Why is replaying a whole debate just branching it at the very first move? [t13–t18]
+- At each dodge, why ask only what progress was on the table at that moment? [t19–t22]
+- Every dodge is irrational, but can someone derail a debate without dodging? [t23–t26]

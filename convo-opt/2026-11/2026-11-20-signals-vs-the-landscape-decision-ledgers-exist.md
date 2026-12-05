@@ -38,3 +38,14 @@ Several projects overlap with parts of signals; none found combines them. (One r
 **Takeaway:** decision ledgers, human-approved promotion and ADRs as context are well covered. The pitch: other tools remember decisions, signals decides where each one lives. Check Data Olympus and projectmem first.
 
 [t2]
+
+<!-- golden:questions -->
+## Think on it
+
+Signals is the user's tool that decides where each project decision lives: executive context, code context or a build log. This conversation checks who else builds something similar.
+
+- Who else stores decisions for coding agents: ADR tools, decision ledgers, spec kits? [t1–t2]
+- Many tools remember decisions: does any decide which level each one belongs to? [t2]
+- Why is Data Olympus, where humans approve what agents learn, the closest match? [t2]
+- Why does no tool catch patterns across builds, like three builds using three date formats? [t2]
+- Is "others remember decisions, signals decides where they live" a strong enough pitch? [t2]

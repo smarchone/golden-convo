@@ -135,3 +135,16 @@ redacted, visibility, promoted_to
 ```
 
 [t12]
+
+<!-- golden:questions -->
+## Think on it
+
+Good conversations with AI agents get lost in each tool's log files. This conversation designs `/golden`, a command that saves the best ones to a git repo so they can be reused later.
+
+- Why save chats with agents when every tool already keeps log files? [t1–t2]
+- Why is your one-line note on why a chat mattered worth more than the transcript? [t2]
+- What leaks when raw chat logs go into a repo: keys, emails, client code? [t2–t4]
+- In a 200-turn chat only 3 turns hold the idea: how do you mark them? [t4]
+- Why should a periodic AI review connect ideas across chats, not just summarize the week? [t5–t6]
+- Why is finding its own log file the hardest part of saving a chat from inside it? [t6, t8]
+- Why keep raw chats in a private repo and publish only polished posts? [t9–t10]

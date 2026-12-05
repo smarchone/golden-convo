@@ -188,3 +188,16 @@ Coordination cost is a function of how many writers touch one thing; routing by 
 Lambda is single-threaded per instance too, but its containers are anonymous: two requests for `room-42` land on different ones, so state lives in DynamoDB. **Lambda is pure route-by-load; DO is pure route-by-identity.** (The fair comparison is Workers ≈ Lambda; DO has no direct AWS equivalent.) For the Tatkal counter, Lambda does a conditional DynamoDB update per request on one hot partition, mostly failing and retrying; a DO does `if (this.counts[3] >= 72) return; this.counts[3]++`. DO also holds WebSockets natively and starts in ~5ms. Lambda wins on any runtime, heavy compute (10 GB vs ~128 MB), work with no identity, and ecosystem maturity.
 
 [t36, t38]
+
+<!-- golden:questions -->
+## Think on it
+
+Movie seats, train berths, India's Tatkal tickets and Airbnb stays are all bookings, but each fails differently. This conversation builds intuition from them, then moves to how backend systems coordinate multi-step work.
+
+- At Tatkal, 9,900 of 10,000 people must be refused: is that really a locking problem? [t3–t10]
+- Why does Airbnb, with the fewest buyers per room, have the strictest booking rules? [t4, t6, t8, t10]
+- Why does Indian Railways only fix your exact berth hours before departure? [t11–t16]
+- Why store Airbnb bookings as date ranges, with a 60-day bitmap only for fast search? [t17–t20]
+- If a booking step fails and the booking is still valid, why can that step just listen for events? [t21–t24]
+- Why do Durable Objects fix fights over one counter, while durable execution fixes multi-step flows? [t25–t30]
+- Why does sending a chat room's traffic to one server turn broadcast into a simple loop? [t31–t38]

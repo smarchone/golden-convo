@@ -79,3 +79,16 @@ In war, they restrict locally:
 - **Kargil, 1999:** India was reportedly refused GPS data over the conflict zone. That is widely cited as the reason NavIC exists.
 
 [t18]
+
+<!-- golden:questions -->
+## Think on it
+
+GPS and its rivals (Galileo, BeiDou, India's NavIC) are paid for by governments but free for anyone. This conversation asks why, and how the satellites are arranged.
+
+- Why do governments give GPS away free, even to rival countries? [t1–t4]
+- A satellite's signal covers a whole continent: why would blocking foreigners cost more than serving them? [t3–t4]
+- If the world can use GPS free, why did India build its own system, NavIC? [t4–t6]
+- Why can't navigation satellites just hover over one country? [t9–t10]
+- Why do GPS satellites orbit at about 20,000 km, not lower or higher? [t13–t14]
+- Why does your phone mix GPS, Galileo and BeiDou to find where you are? [t11–t12]
+- In a war, does an operator switch GPS off for a country, or jam one battlefield? [t17–t18]

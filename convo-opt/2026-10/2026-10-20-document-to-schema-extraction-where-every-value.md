@@ -145,3 +145,16 @@ tier 3  vision LLM                                 reader B + scale/locale/perio
 Over time the LLM handles less: by month 3 recurring issuers run on templates and the layout model. Watch that LayoutLMv3 weights are non-commercial, that the layout model needs a few hundred reviewed documents first, and never train it on the LLM's own output. Start with LLM plus Docling and store every human decision as a label.
 
 [t16]
+
+<!-- golden:questions -->
+## Think on it
+
+The task: pull rules from PDFs, images and spreadsheets into a fixed schema, where one wrong value costs money. This conversation designs a pipeline that can prove every number it outputs.
+
+- Schema validation checks shape: what catches a value read as 5,000 that is really 50,000? [t1–t2]
+- When a wrong value costs money, why is an empty field a success? [t3–t6]
+- Why should the AI point at a table cell instead of typing the number? [t4, t6]
+- How do two independent readers catch a misread just by disagreeing? [t4, t6]
+- Why does "in thousands" in a caption send a correctly read value to a human? [t7–t8]
+- Why trust 30 documents you checked by hand over vendors' accuracy benchmarks? [t11–t14]
+- Why can a classical layout model's confidence be trusted when an LLM's can't? [t15–t16]

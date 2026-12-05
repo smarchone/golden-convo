@@ -98,3 +98,16 @@ do a research to stitch existing solutions to make this
 **PM:** First milestone: 1 hero, 1 lane, creeps, 1 tower, 2 browser tabs, 150ms of fake lag. If last-hitting still feels good, the stack is proven.
 
 [t6]
+
+<!-- golden:questions -->
+## Think on it
+
+The idea: a deep but minimal Dota 2 that runs in a browser, so no gaming PC is needed. This conversation studies how Dota 2 works and which existing parts could build it.
+
+- Why aim for Dota's feel, like last-hit tension, rather than all of Dota? [t1–t2]
+- In a browser game, why does the heavy cost move from your graphics card to the server? [t2]
+- Why must the server decide what's hidden in fog of war, never the player's machine? [t2, t4]
+- How does Dota feel responsive while hiding network lag inside spell animations? [t3–t4]
+- Why must every action's wind-up last longer than the network round trip? [t5–t6]
+- Which parts, like Colyseus and Three.js, can you take off the shelf? [t6]
+- Why first test one hero, one lane and 150 ms of fake lag? [t6]
