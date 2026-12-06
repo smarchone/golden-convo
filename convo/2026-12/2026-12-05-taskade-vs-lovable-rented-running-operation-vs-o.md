@@ -1,8 +1,8 @@
 ---
 schema: 1
 id: 2026-12-05-taskade-vs-lovable-rented-running-operation-vs-o
-title: "Taskade vs Lovable: rented running operation vs owned code, tested on a CRM"
-why: "Taskade vs Lovable in one frame: rent a running operation vs own code \u2014 and for an internal CRM, email/calendar sync is the real decider."
+title: "Taskade vs Lovable, HubSpot Free and n8n: rented running operation vs owned code vs plumbing"
+why: "Taskade in one frame: rent a running operation vs own code (Lovable), track vs chase (HubSpot Free), whole house vs plumbing (n8n) \u2014 and n8n could only ever be its Flows layer."
 why_source: suggested
 harness: claude-code
 harness_version: 2.1.337
@@ -13,10 +13,10 @@ started: "2026-12-05T21:28:11.203Z"
 captured: "2026-12-05T21:45:16Z"
 cwd: ~/Documents/proj/claude/spark/ideas
 mode: "skill:intuition-panel"
-turns: 8
+turns: 14
 complete: true
-golden_turns: [6, 8]
-labels: [platforms, agents, competitive-analysis, saas]
+golden_turns: [6, 8, 12, 14]
+labels: [platforms, agents, competitive-analysis, saas, build-vs-buy]
 status: raw
 ---
 
@@ -96,3 +96,72 @@ Scale wall      ~1k runs/mo on Pro         dev time + infra cost
 Email and calendar sync decides whether a CRM is any good. Taskade has it mostly working out of the box, while Lovable makes you build OAuth and sync yourself.
 
 **Your move:** We could test the Pro tier's 1,000 runs against a real daily lead flow, look at what happens when you outgrow each, or see where HubSpot's free tier beats both.
+
+### 9 · **user:**
+
+compare with HubSpot free tier
+
+### 10 · **assistant:**
+
+**CEO:** If the CRM's job is to **track** deals, HubSpot Free wins outright, because it's a real CRM rather than one you generate. If the job is to **chase** deals automatically, it loses, because HubSpot keeps automation behind its paid tiers. The free tier is designed to get you to upgrade.
+
+**PM:** On day 1 the 3-person agency gets contacts, a deal pipeline, Gmail or Outlook logging, email tracking and a meetings link, all solid and built in. Week 3 is where it shows: "nudge stale deals every Monday" or "AI drafts follow-ups" means workflows and sequences, and those are paid HubSpot features. You end up chasing leads by hand, or paying for Sales Hub.
+
+**Architect:** Each one is weak somewhere different:
+```
+                Taskade          Lovable            HubSpot Free
+Email/calendar  integrations     you build OAuth    best-in-class, native
+Automation      native, capped   you build cron     paywalled (Pro tiers)
+AI follow-ups   native agent     you build it       limited
+Fits your biz   fully shaped     fully custom       fixed CRM model
+Exit            export/escape    you own code       standard data, easy CSV
+```
+HubSpot already did the hard part, email and calendar sync, but charges for the automation. Taskade includes automation but its sync is shallower. These pricing details are from memory and HubSpot changes them often, so check before you decide.
+
+**Your move:** We could try a hybrid where HubSpot Free holds the data and a Taskade agent does the chasing. We could work out what HubSpot's paid tier costs compared with Taskade Pro for 3 people. Or we could ask which one an agency would actually still be using a year from now.
+
+### 11 · **user:**
+
+compare taskade and  n8n
+
+### 12 · **assistant:**
+
+**CEO:** n8n is **plumbing**. Taskade is the **whole house**. n8n connects the tools you already have, while Taskade replaces them with an app it generates. If your stack is HubSpot plus Gmail plus Slack, n8n is the stronger move: pick n8n to automate your existing tools, and Taskade to have one built for you.
+
+**PM:** Take the agency's "nudge stale deals every Monday." In n8n, a technical user builds a canvas: Cron → HubSpot "get deals" → filter by age → AI agent node drafts the nudge → Gmail send. It's powerful, but someone has to own and debug it. In Taskade a non-technical owner gets the same thing from a prompt, but only on Taskade's own data.
+
+**Architect:** They hit opposite ceilings:
+```
+              Taskade                    n8n
+Shape         prompt ─▶ app+agents+flows  canvas of nodes (trigger→steps)
+Data lives    inside Taskade              in your existing tools
+Who builds    non-technical               semi-technical / devs
+Runs on       their cloud, run-capped     self-host (free, no caps) or cloud
+Ceiling       platform primitives         your patience debugging graphs
+```
+n8n's self-hosted community edition removes the run cap that bites on Taskade Pro, but then you own uptime, upgrades and credentials. The trade is "rent and stay simple" against "own it and get paged at night." The licensing and pricing details are from memory, so check them.
+
+**Your move:** We could design the HubSpot Free + n8n "chaser" stack, figure out when a Taskade user outgrows it and moves to n8n, or rank all four by who in the agency ends up owning the tool.
+
+### 13 · **user:**
+
+taskade could be built on top of n8n ?
+
+### 14 · **assistant:**
+
+**CEO:** Only the bottom third of it. n8n could replace Taskade's **Flows**, but the actual product sits in the other two parts: **Memory**, the app and its data, and the **prompt → whole app** generator. n8n has neither. Building Taskade on n8n means building a backend and hand-writing the 80% that matters most.
+
+**PM:** Look at what the user touches. They type "client portal," then see a branded app, a database they edit and an agent they chat with. n8n is invisible in that picture. It would only be what runs "every Friday, email clients." Users never meet the workflow engine, only the app.
+
+**Architect:** There are three hard walls:
+```
+Taskade layer        n8n covers?
+App UI + views       ✗  (n8n has no end-user app surface)
+Memory / DB          ✗  (n8n stores executions, not your business data)
+Agents               ~  (AI agent nodes exist, but no persistent per-app memory)
+Flows                ✓  (this is exactly n8n)
+Prompt → app         ✗  (generator would emit n8n JSON for the flows part only)
+```
+First, **licensing**: n8n's fair-code license, as I recall, doesn't let you resell it as a hosted service to third parties without their Embed or enterprise deal. Second, **multi-tenancy**: n8n assumes one team per instance, while Taskade runs millions of isolated workspaces. Third, **cost per run**: at $10 for 1,000 runs, Taskade needs a very cheap executor, and running n8n on Node per tenant isn't one. I don't know what Taskade actually runs on. A durable workflow engine like Temporal fits the "branch/loop/retry" claim better.
+
+**Your move:** We could sketch the smallest homemade Taskade built on n8n plus Postgres plus an LLM, look at what n8n Embed actually allows, or work out why owning the Flows engine might be Taskade's real moat.
