@@ -16,7 +16,7 @@ mode: "skill:productivity:intuition-panel"
 turns: 22
 complete: true
 golden_turns: [6, 10, 12, 16, 18, 22]
-labels: [agents, agent-runtime, competitive-analysis, knowledge-mgmt, system-design]
+labels: [agents, agent-runtime, competitive-analysis, knowledge-mgmt, system-design, private]
 status: raw
 ---
 

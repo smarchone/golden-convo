@@ -15,7 +15,7 @@ cwd: ~/Documents/proj/claude/spark/brain
 turns: 12
 complete: true
 golden_turns: [6, 10, 12]
-labels: [knowledge-mgmt, context-infra, agents, competitive-analysis]
+labels: [knowledge-mgmt, context-infra, agents, competitive-analysis, private]
 status: raw
 ---
 

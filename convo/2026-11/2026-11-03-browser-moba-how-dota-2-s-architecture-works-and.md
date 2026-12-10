@@ -16,7 +16,7 @@ mode: "skill:productivity:intuition-panel"
 turns: 6
 complete: true
 golden_turns: [4, 6]
-labels: [product-idea, system-design, build-vs-buy, game-dev]
+labels: [product-idea, system-design, build-vs-buy, game-dev, private]
 thread: browser-moba
 status: raw
 ---

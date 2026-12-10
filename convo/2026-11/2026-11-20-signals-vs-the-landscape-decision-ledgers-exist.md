@@ -15,7 +15,7 @@ cwd: ~/Documents/proj/claude/spark/signals
 turns: 2
 complete: true
 golden_turns: [2]
-labels: [agents, context-infra, competitive-analysis, knowledge-mgmt]
+labels: [agents, context-infra, competitive-analysis, knowledge-mgmt, private]
 thread: signals
 status: raw
 ---

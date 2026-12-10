@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-26-claude-artifacts-as-a-skill-driven-app-platform.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: ab6d70c70ddee448287a238d1d5cc3104a1363982511c07b388fc4a47d5fed22
+labels: [private]
+source_sha256: 5ba775969bb3abf28ca6a7a559c13ab2a988677dcc4161b96a09490bc15ae723
 ---
 
 ### 1 · **user:**

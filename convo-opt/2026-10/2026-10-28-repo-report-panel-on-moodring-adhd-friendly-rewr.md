@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-28-repo-report-panel-on-moodring-adhd-friendly-rewr.md
 captured: "2026-12-04T07:09:12Z"
 model: claude-opus-5-5
-source_sha256: b06987b40491287c54b14528cba6dca6952f68757313a5c2bcb82dcfe9efe946
+labels: [private]
+source_sha256: 985c77aa613fccda37a5b67722cdbfd9cf711f4fb1622f7d4bbee586eff99207
 ---
 
 ### 1 · **user:**

@@ -16,7 +16,7 @@ mode: "skill:productivity:intuition-panel"
 turns: 60
 complete: true
 golden_turns: [4, 24, 26, 32, 46]
-labels: [product-idea, knowledge-mgmt, agents]
+labels: [product-idea, knowledge-mgmt, agents, private]
 thread: dcore
 status: raw
 ---

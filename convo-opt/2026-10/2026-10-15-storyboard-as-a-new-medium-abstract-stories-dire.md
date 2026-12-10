@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-15-storyboard-as-a-new-medium-abstract-stories-dire.md
 captured: "2026-12-04T07:09:22Z"
 model: claude-opus-5-5
-source_sha256: 3d2f82dd7c9e3def30273b6b4c7b6b7035ca852c576f978aa926ab8f3560c000
+labels: [private]
+source_sha256: 44157868f25d00a929bc145c61a326e7430a270071de5eb0dbce1cbdd1108527
 ---
 
 ### 1 · **user:**

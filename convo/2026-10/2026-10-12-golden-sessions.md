@@ -14,7 +14,7 @@ cwd: ~/Documents/proj/claude/spark/ideas
 mode: skill:intuition-panel
 turns: 12
 golden_turns: [8, 10, 12]
-labels: [agents, knowledge-mgmt, product-idea]
+labels: [agents, knowledge-mgmt, product-idea, private]
 thread: golden-sessions
 status: raw
 ---

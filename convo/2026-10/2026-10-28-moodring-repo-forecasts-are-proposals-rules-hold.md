@@ -16,7 +16,7 @@ mode: "skill:few-shot"
 turns: 12
 complete: true
 golden_turns: [6, 8, 12]
-labels: [few-shot, system-design, simulation]
+labels: [few-shot, system-design, simulation, private]
 status: raw
 ---
 

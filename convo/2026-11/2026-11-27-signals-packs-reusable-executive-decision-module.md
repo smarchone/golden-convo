@@ -16,7 +16,7 @@ mode: "skill:i-have-adhd"
 turns: 30
 complete: true
 golden_turns: [6, 20, 22, 30]
-labels: [product-idea, agents, competitive-analysis, knowledge-mgmt]
+labels: [product-idea, agents, competitive-analysis, knowledge-mgmt, private]
 thread: signals
 status: raw
 ---

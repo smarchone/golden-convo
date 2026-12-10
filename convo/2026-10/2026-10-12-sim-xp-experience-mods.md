@@ -14,7 +14,7 @@ mode: skill:intuition-panel (turns 5–20)
 turns: 20
 complete: true
 golden_turns: [14, 16, 18, 20]
-labels: [simulation, sre, incident-response, knowledge-mgmt, product-idea]
+labels: [simulation, sre, incident-response, knowledge-mgmt, product-idea, private]
 thread: uptimelabs-simulation-core
 status: raw
 ---

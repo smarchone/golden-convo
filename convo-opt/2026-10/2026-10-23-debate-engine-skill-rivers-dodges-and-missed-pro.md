@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-23-debate-engine-skill-rivers-dodges-and-missed-pro.md
 captured: "2026-12-04T07:09:13Z"
 model: claude-opus-5-5
-source_sha256: f2fba90c49e1a21faf11b24310336dd5030b4f77a31544663beb0e6fb6f63e69
+labels: [private]
+source_sha256: 550487355891b435fc2b741122e09e9a5bd60f5cf1c04d0372c00ecc9b59b1e1
 ---
 
 ### 1 · **user:**
