@@ -15,7 +15,7 @@ cwd: ~/Documents/proj/claude/spark/wander
 turns: 8
 complete: true
 golden_turns: [2, 6, 8]
-labels: [product-idea, competitive-analysis, generative-media, learning, failed-idea]
+labels: [product-idea, competitive-analysis, generative-media, learning, failed-idea, private]
 thread: wander
 status: raw
 ---

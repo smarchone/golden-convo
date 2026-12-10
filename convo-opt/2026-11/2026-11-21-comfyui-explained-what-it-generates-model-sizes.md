@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-21-comfyui-explained-what-it-generates-model-sizes.md
 captured: "2026-12-04T07:09:13Z"
 model: claude-opus-5-5
-source_sha256: 226652557983e9388fdc56184045385240932b0c907ecea8aa53b92f23912790
+labels: [private]
+source_sha256: e403ea1b7d9c93a02e31821e705fd92ea3383701929876bd65e737984c7eb0b0
 ---
 
 ### 1 · **user:**

@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-20-document-to-schema-extraction-where-every-value.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: 3fdc9d7783c3a10eb72214fd71a42117a44f677ba6fe56b1fce38d30fc3a911d
+labels: [private]
+source_sha256: 630ca45d6856ceef10641cce8c3cf1aa9bdca89170c43d1c4fa1e14fa4481cd1
 ---
 
 ### 1 · **user:**

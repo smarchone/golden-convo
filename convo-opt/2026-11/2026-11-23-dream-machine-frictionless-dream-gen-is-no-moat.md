@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-23-dream-machine-frictionless-dream-gen-is-no-moat.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: 6493d0a1710f14861c879b0140c013f661dd815118c532ac574366dc8f584ce8
+labels: [private]
+source_sha256: 9d3837da36d8dd26b76740ce5e9bf292dbd49a3afbbbd07e7fbfd59f48faa450
 ---
 
 ### 1 · **user:**

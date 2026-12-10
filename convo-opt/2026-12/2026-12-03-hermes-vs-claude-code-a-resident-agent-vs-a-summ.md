@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-12/2026-12-03-hermes-vs-claude-code-a-resident-agent-vs-a-summ.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: ae0c35286e029dba8781a3e0047af0bc45e5cc167367ce6d05373f834b3e7aeb
+labels: [private]
+source_sha256: 4a53aeac66d5da0022c7d8446c5894906af561590709492fe49cd2b63b8cb85a
 ---
 
 ### 1 · **user:**

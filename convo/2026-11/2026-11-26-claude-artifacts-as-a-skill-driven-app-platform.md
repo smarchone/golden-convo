@@ -16,7 +16,7 @@ mode: "skill:productivity:intuition-panel"
 turns: 40
 complete: true
 golden_turns: [22, 30, 36, 38]
-labels: [platforms, agent-runtime, agents, product-idea, context-infra]
+labels: [platforms, agent-runtime, agents, product-idea, context-infra, private]
 status: raw
 ---
 

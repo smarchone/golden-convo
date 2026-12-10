@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-24-memory-systems-compared-tacit-llm-wiki-mem0-meko.md
 captured: "2026-12-04T07:09:12Z"
 model: claude-opus-5-5
-source_sha256: 10c57c7cbd409f67f484ec00a33884d47a68df3155526a2d91b7a6495369102d
+labels: [private]
+source_sha256: f03892cd97d7f376a8f5acd9e8b57f914038fb0a8ddb9ba8a094e20f042df9bf
 ---
 
 ### 1 · **user:**

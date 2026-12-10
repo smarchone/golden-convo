@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-30-extracting-insurance-commission-and-override-rul.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: c73ba5c15d05affa4f01e3390745bd1a7eced7075fb5264f0f339793ce8ae026
+labels: [private]
+source_sha256: 2f76fa7e22eefc61e2319e2b5efdcb0b0b10b4be59a4899a6729e422f983aa69
 ---
 
 ### 1 · **user:**

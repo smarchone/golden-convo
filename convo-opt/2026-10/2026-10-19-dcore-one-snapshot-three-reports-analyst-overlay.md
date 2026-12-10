@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-19-dcore-one-snapshot-three-reports-analyst-overlay.md
 captured: "2026-12-04T07:09:13Z"
 model: claude-opus-5-5
-source_sha256: f739756a9df0014ba85b37c3fc78ccc22ebded990cf6c0117cd1e4e9bf3e8bbd
+labels: [private]
+source_sha256: 8606bf529cd4ab3aa75bdba0c2576c3cc80ce55ef706737631ae5b7bb57c803e
 ---
 
 ### 1 · **user:**

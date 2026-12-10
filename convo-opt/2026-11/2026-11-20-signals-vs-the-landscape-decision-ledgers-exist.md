@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-20-signals-vs-the-landscape-decision-ledgers-exist.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: f53dfafd24cd241bd92107d4167409cb9eae4d1b8f725209713b49fec6b948fe
+labels: [private]
+source_sha256: 9004ae290e687292f03d7156b4fe4f0f7fe5b20cacdbbee9500ee0b88d1c4893
 ---
 
 ### 1 · **user:**

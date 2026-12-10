@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-12-sim-xp-experience-mods.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: af34fb30e64daec8deff60254f454e7cc87dc4bedef1e5b0d5b61b6fa5e44cf4
+labels: [private]
+source_sha256: f1c9bf9cdbc036070d58686d4d2bce9a59d3120e9ad855a06b16995393a228cf
 ---
 
 ### 1 · **user:**

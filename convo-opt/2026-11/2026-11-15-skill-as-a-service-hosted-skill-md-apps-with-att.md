@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-15-skill-as-a-service-hosted-skill-md-apps-with-att.md
 captured: "2026-12-04T07:09:22Z"
 model: claude-opus-5-5
-source_sha256: 98d997798606ee5722eab5e836db31c71cc54378043fb9c152cd23266f42f8a0
+labels: [private]
+source_sha256: 551fc55c9715cee2fcd0d024e9dc7a1bae23c0701a3ad11e5ea6ff16bc366826
 ---
 
 ### 1 · **user:**

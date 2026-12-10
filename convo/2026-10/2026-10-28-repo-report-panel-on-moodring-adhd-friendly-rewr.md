@@ -16,7 +16,7 @@ mode: "skill:productivity:report-panel"
 turns: 8
 complete: true
 golden_turns: [4, 8]
-labels: [product-idea, adhd, competitive-analysis]
+labels: [product-idea, adhd, competitive-analysis, private]
 status: raw
 ---
 

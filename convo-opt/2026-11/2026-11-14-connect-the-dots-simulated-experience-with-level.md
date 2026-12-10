@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-14-connect-the-dots-simulated-experience-with-level.md
 captured: "2026-12-04T07:09:22Z"
 model: claude-opus-5-5
-source_sha256: e27bd008c09643079e871bc33e4de1ca7fd2d4adb247f958f8f002acc5d7413a
+labels: [private]
+source_sha256: 389de1015947bda272467c8a58d75c6c0d08bcc6c3ea98402aab3a291fddf7db
 ---
 
 ### 1 · **user:**

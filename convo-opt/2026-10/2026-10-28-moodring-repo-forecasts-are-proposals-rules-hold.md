@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-28-moodring-repo-forecasts-are-proposals-rules-hold.md
 captured: "2026-12-04T07:09:12Z"
 model: claude-opus-5-5
-source_sha256: f98c7f65b908ea1a487db12fe5f949908731c01b7fd289cf7a43f46b39f14a55
+labels: [private]
+source_sha256: 3246acc65d5f7defdac21c78f862960e71994cbfffe7e905f712550e445a71be
 ---
 
 ### 1 · **user:**

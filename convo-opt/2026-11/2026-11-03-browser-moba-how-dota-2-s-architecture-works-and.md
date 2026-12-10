@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-03-browser-moba-how-dota-2-s-architecture-works-and.md
 captured: "2026-12-04T07:09:12Z"
 model: claude-opus-5-5
-source_sha256: fe9494354823b47344c68220daca0f76bbc79a68d1ef100b4b5dd2856ecedd46
+labels: [private]
+source_sha256: 0112c8df553792d100f92eaf303c15bd4e199984d50dae59144dcef775d34bad
 ---
 
 ### 1 · **user:**

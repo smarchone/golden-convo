@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-27-signals-packs-reusable-executive-decision-module.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: 3ac80abee77ed626120da59496e6dbad108d495a65422a7fb7652c5fb9be60c4
+labels: [private]
+source_sha256: fc0c9f96d31e6c60b61c4a8d02474d28b5ffa8e45321f6ceaa9d40828faa31a0
 ---
 
 ### 1 · **user:**

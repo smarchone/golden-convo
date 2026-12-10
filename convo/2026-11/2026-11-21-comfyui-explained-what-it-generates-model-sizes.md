@@ -16,7 +16,7 @@ turns: 16
 complete: true
 mode: reformatted from a Gemini chat; user questions verbatim, answers pretty-printed
 golden_turns: [10, 14, 16]
-labels: [platforms, generative-media, learning]
+labels: [platforms, generative-media, learning, private]
 status: raw
 ---
 

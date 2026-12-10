@@ -16,7 +16,7 @@ mode: "skill:intuition-panel"
 turns: 14
 complete: true
 golden_turns: [4, 6, 8, 10, 12, 14]
-labels: [product-idea, platforms]
+labels: [product-idea, platforms, private]
 status: raw
 ---
 

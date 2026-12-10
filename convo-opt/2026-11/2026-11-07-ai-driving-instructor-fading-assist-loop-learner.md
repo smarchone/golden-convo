@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-07-ai-driving-instructor-fading-assist-loop-learner.md
 captured: "2026-12-04T07:10:00Z"
 model: claude-opus-5-5
-source_sha256: 4c04c33b9e2f4ba4ff73d64d8236520cdddc81623b54a7bbfdc1f99540717282
+labels: [private]
+source_sha256: a912fa05f2db18ea02e8121842d6a69c9f4c06ed4d28e4f2c5b675df92f5596b
 ---
 
 ### 1 · **user:**

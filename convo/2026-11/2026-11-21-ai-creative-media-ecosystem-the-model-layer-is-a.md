@@ -15,7 +15,7 @@ cwd: ~/Documents/proj/claude/spark/ideas
 turns: 28
 complete: true
 golden_turns: [2, 4, 8, 22, 28]
-labels: [generative-media, platforms, build-vs-buy, competitive-analysis, learning]
+labels: [generative-media, platforms, build-vs-buy, competitive-analysis, learning, private]
 status: raw
 ---
 

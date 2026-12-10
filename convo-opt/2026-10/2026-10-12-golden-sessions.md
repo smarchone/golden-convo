@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-10/2026-10-12-golden-sessions.md
 captured: "2026-12-04T07:09:13Z"
 model: claude-opus-5-5
-source_sha256: 549dd31112d7d905080f4f1af761e97b76f179d8d594de2ee4768e4f1c3d9625
+labels: [private]
+source_sha256: c43d6e594485f5b306a49ccb7c90cf0513d7f7bd9091ea15d0e3002b1e05b19b
 ---
 
 ### 1 · **user:**

@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-16-sim-xp-passive-content-static-stage-incident-sho.md
 captured: "2026-12-04T07:09:12Z"
 model: claude-opus-5-5
-source_sha256: 894df0a0de5f54425f449b2d170223dd5a7c447235eb03bed8b72c1f86449f7f
+labels: [private]
+source_sha256: 75eef90269abebd7838903a4b9cce09738c29ab081bcc0fe5936cab961f9b634
 ---
 
 ### 1 · **user:**

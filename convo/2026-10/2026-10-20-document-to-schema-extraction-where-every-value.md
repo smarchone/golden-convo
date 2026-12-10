@@ -16,7 +16,7 @@ mode: "skill:productivity:intuition-panel"
 turns: 16
 complete: true
 golden_turns: [4, 8, 14, 16]
-labels: [product-idea, system-design, agents, build-vs-buy]
+labels: [product-idea, system-design, agents, build-vs-buy, private]
 status: raw
 ---
 

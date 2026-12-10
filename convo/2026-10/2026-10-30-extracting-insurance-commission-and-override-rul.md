@@ -15,7 +15,7 @@ cwd: ~/Documents/proj/claude/spark/ideas
 turns: 6
 complete: true
 golden_turns: [2, 6]
-labels: [system-design, build-vs-buy, document-extraction]
+labels: [system-design, build-vs-buy, document-extraction, private]
 status: raw
 ---
 

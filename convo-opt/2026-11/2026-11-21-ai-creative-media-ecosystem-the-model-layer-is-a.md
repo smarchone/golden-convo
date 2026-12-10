@@ -6,7 +6,8 @@ kind: distilled
 derived_from: convo/2026-11/2026-11-21-ai-creative-media-ecosystem-the-model-layer-is-a.md
 captured: "2026-12-04T07:09:12Z"
 model: claude-opus-5-5
-source_sha256: 35df2b4b02c47bd3997ab4fa87e73e028d263261fb187980db9dce17480bea72
+labels: [private]
+source_sha256: 86813de49a2d64e8e77a5add0eb4b77d4a1e8dd967b97bbda548fdb7101094e1
 ---
 
 ### 1 · **user:**
