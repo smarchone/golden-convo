@@ -6,7 +6,7 @@ kind: distilled
 derived_from: convo/2026-12/2026-12-12-agent-memory-is-context-in-keep-out-over-one-sub.md
 captured: "2026-12-12T20:11:50Z"
 model: claude-opus-5-5
-source_sha256: ae550c5dab3788c26eb3977ba8deba4eebea58bb99cf9df31487b381f8b4272a
+source_sha256: 4ac0a7bd69e252e8d605c58fb223deeca310cefbdc44133a9168e2b76a80c183
 ---
 
 ### 1 · **user:**
@@ -373,16 +373,88 @@ The other choice is **who drives retrieval**: a **pipeline** fetches context bef
 
 The whole structure: **one substrate (raw + wiki), several derived indexes, three phases (in, keep, out), and a loop.** [t24]
 
+### 19 · **user:**
+
+we have startups with context layers as product.
+atlan serving data platforms
+mem layer for user facing chat applications
+
+databricks with semantic layer + context layer + catalog layer + agent layer on top of data layer.
+notion for team context.
+
+list some more ... [t25]
+
+### 20 · **assistant:**
+
+With the architecture settled, look at who already sells pieces of it. Group them by **whose context** they serve:
+
+- **Data platforms** (like Atlan and Databricks): Snowflake (Horizon catalog, semantic views, Cortex Agents), Microsoft Fabric (OneLake, Purview, Fabric data agents), Google (LookML, Dataplex, BigQuery agents), Palantir Foundry (the Ontology: semantic and action layer in one). Semantic-layer specialists: dbt Labs (MetricFlow, dbt MCP server), Cube, AtScale. Catalogs: Collibra, Alation, DataHub (Acryl), Select Star, data.world (now part of ServiceNow).
+- **Memory for user-facing chat** (like Mem0): Zep (on Graphiti, a temporal graph), Letta (formerly MemGPT: paging, sleep-time compute), Supermemory, Cognee, LangMem; built in: ChatGPT memory, Claude memory.
+- **Team and work context** (like Notion): Glean (a knowledge graph across company apps, the closest to "context layer as the product"), Microsoft 365 Copilot (Microsoft Graph), Atlassian Rovo (Teamwork Graph), Google Agentspace / Gemini Enterprise, Slack AI, Dropbox Dash, Guru.
+- **Code context:** Sourcegraph (Amp), Augment Code (its "context engine"), Greptile, Unblocked; DeepWiki (Cognition), an LLM wiki compiled from a repo, the same idea as the wiki in this design.
+- **Personal context:** Limitless (formerly Rewind, now owned by Meta), Granola (meeting context), Mem, Tana, Obsidian with AI plugins.
+- **Plumbing:** LlamaIndex (LlamaCloud), Contextual AI, Vectara, Unstructured; Firecrawl and Exa for web context; Pinecone, Turbopuffer, Weaviate; MCP, Composio and Arcade for delivering context and tools to agents.
+
+The pattern: big platforms bundle the context layer next to data they already own; startups win by being a **neutral layer across many sources** (Atlan, Glean, Mem0). In the in/keep/out model almost all of them sell **in and out**. **Keep** (consolidation, supersession, governed wiki) is the least served. [t26]
+
+### 21 · **user:**
+
+Code context -- seems to be missing context from where decisions made ??
+CMIIW [t27]
+
+### 22 · **assistant:**
+
+Yes, mostly. Code-context tools index **what the code is**, not **why it ended up that way**. Code only shows the choice that won; rejected alternatives, constraints and trade-offs never appear in it.
+
+The why lives in PR discussions and review threads; Slack arguments, meetings, design docs and ADRs; incidents and postmortems ("we cap retries at 30s because of PM-112"); and, more and more, **coding-agent sessions**. Unblocked comes closest by pulling Slack, Jira, Confluence and PR history next to code; Greptile and Sourcegraph have some PR awareness; the traditional fix, git blame → PR description → ADR, works only when people wrote those down.
+
+The gap that's opening: with coding agents, **decisions are made inside the session** ("use Redis, not Postgres, because of the latency budget"), then the session is thrown away and **only the diff survives.** The why is captured *less* than before, exactly as agents write more of the code. That's the earlier thesis: sessions are the core primitive, and decisions are the most valuable extract.
+
+```
+session ──extract──▶ decision node ──[implemented_in]──▶ commit / PR / file
+   │                    │ rejected alternatives
+   │                    │ constraints
+   └──evidence──────────┘ [supersedes] older decision
+```
+
+"Why is this function like this?" then goes blame → commit → decision → session evidence. Hard parts: telling real decisions from passing chatter, session privacy, and decisions going stale when the code changes and the decision doesn't. [t28]
+
+### 23 · **user:**
+
+is there any session itelligence based context layer ?
+
+no one is doing a unified central context layer... either people context + repo context or session context but not both [t29, t31]
+
+### 24 · **assistant:**
+
+Pieces exist, but nobody sells the full thing: **sessions from many people and agents → extracted decisions → a governed, shared context layer.** What's out there falls into four tiers:
+
+1. **An agent's memory of its own sessions:** Salesforce Agentic Memory (episodic memory of topics, decisions, actions, outcomes), Asana AI Teammates (editable memory loaded before each task), a reported research-preview "dreaming" feature in Anthropic's Managed Agents (not confirmed on Anthropic's own pages), and Letta, Zep and Mem0 for chat.
+2. **Continuity for one developer across coding sessions:** context-historian (keeps a `DECISIONS.md` with when each decision appeared and whether it was superseded, the closest match but single-developer), agent-session (per-task plans, decisions, checkpoints, hand-offs), and Claude Code's own auto-memory.
+3. **Team context layers that ingest sessions alongside other sources:** Unblocked and ZeroShot (BuildBetter) advertise cross-agent decision and session memory; Augment writes about organizational memory across agents. Vendor claims, unverified.
+4. **Proposals only:** a GitLab Duo feature request for agent memory of team standards and past decisions.
+
+Unblocked argues that memory from sessions alone misses decisions made in Slack and tickets, which supports the original framing: **sessions + context files**, not sessions alone.
+
+So the claim mostly holds, with one caveat: Unblocked *claims* both sides, so test how deep its session support goes. Glean, Rovo and M365 Copilot unify people and work context but have no session intelligence. Why nobody has done both:
+
+- **Sessions are scattered.** Claude Code, Cursor, Codex and Devin keep their own logs locally or in their own cloud, with no shared format. People-context companies can't reach them.
+- **Sessions are private by default.** Personal scratch space full of half-thoughts; centralizing them is a trust problem before it's a technical one.
+- **Everyone guards their own data.** Glean's advantage is connectors; the harness vendors' advantage is sessions. Neither has a reason to feed the other.
+- **Harness vendors are moving first,** with memory and dreaming inside their own walls.
+
+The opportunity is a **neutral layer across harnesses**: sessions from any agent plus team context files, with decisions as the unit of knowledge. The threat: if Anthropic or Cursor ship "team memory," single-harness teams won't need a third party, so the defensible ground is **teams using several harnesses** plus **governance** (permissions carried through derivation, review on the wiki). The obvious starting point: a cross-harness session format and exporter (hooks and log readers) — own the input, then build the layer on top. The open question: will developers let their sessions leave their own machine? [t30, t32]
+
 <!-- golden:questions -->
 ## Think on it
 
-A walk from "what is agent memory" to one architecture: recall and precision as the yardstick, graph vs wiki vs second brain, then a design that turns sessions and files into memory through three phases.
+A walk from "what is agent memory" to one architecture, then to the market. Recall and precision set the yardstick, sessions and files feed a wiki and graph through three phases, and nobody yet unifies session context with team context.
 
 - Why does an agent, unlike a human searcher, get hurt most by high precision with low recall? [t4]
 - Why does "which SLAs break if we drop OpenSSL 1.1" need a graph, not vector RAG? [t6]
 - Why treat session extracts as evidence and ADRs as reference, with raw sources the only ground truth? [t8]
 - How does a build system's dependency graph keep an LLM wiki fresh without hopping page by page? [t10]
 - Why should graph nodes point to wiki pages but graph edges point to raw evidence? [t12]
-- Which parts are GraphRAG, and which three parts (sessions, governed wiki, permissions) must be built? [t14]
-- If the wiki is the substrate and the graph the skeleton, why is RAG an access method, not a store? [t16]
-- Why is dreaming its own KEEP phase between context in and context out? [t18]
+- Why is dreaming its own KEEP phase, and why do most context-layer products skip it? [t18, t20]
+- Why do coding agents lose the "why": decisions made in the session, but only the diff survives? [t22]
+- Why does no product unify sessions with team context, when sessions sit scattered across harnesses? [t24]

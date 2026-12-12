@@ -10,12 +10,12 @@ model: claude-opus-5-5
 session_id: fe7adeb0-c529-4abf-bb9e-b824df6689e0
 source_path: ~/.claude/projects/-Users-smarch-Documents-proj-claude-spark-ideas/fe7adeb0-c529-4abf-bb9e-b824df6689e0.jsonl
 started: "2026-12-10T17:59:55.822Z"
-captured: "2026-12-12T20:18:43Z"
+captured: "2026-12-12T20:45:39Z"
 cwd: ~/Documents/proj/claude/spark/ideas
-turns: 26
+turns: 40
 complete: true
-golden_turns: [6, 14, 16, 24]
-labels: [agents, context-infra, knowledge-mgmt, system-design]
+golden_turns: [6, 14, 16, 24, 28, 32]
+labels: [agents, context-infra, knowledge-mgmt, system-design, competitive-analysis]
 thread: agent-memory
 status: raw
 ---
@@ -595,20 +595,163 @@ The structure as a whole: **one substrate (raw + wiki), several derived indexes,
 
 ### 25 · **user:**
 
-make this a visual page
+we have startups with context layers as product.
+atlan serving data platforms
+mem layer for user facing chat applications
+
+databricks with semantic layer + context layer + catalog layer + agent layer on top of data layer.
+notion for team context.
+
+list some more ...
 
 ### 26 · **assistant:**
 
-I've published the memory model as a visual page, visible only to you for now: https://claude.ai/artifact/3YuSnwTVjSBNjLw7VeCXPc
+Here are more, grouped by **whose context** they serve. Your five examples fit into these groups too.
 
-- **Main diagram:** sources → In → raw, wiki, graph and vectors → Out → agent, with Keep (dreaming) above the stores and a loop that feeds sessions back in.
-- **Clickable scenarios** that light up the path each one takes:
-  - ingesting a session
-  - nightly dreaming
-  - "who depends on OpenSSL 1.1?"
-  - "why jittered backoff?"
-  - a vague question
-  - closing the loop
-- **Below the diagram:** what each phase does, the raw and wiki layers you store vs the graph and vectors you derive, and retrieval methods placed on a scale from exact to fuzzy.
+### Data platforms (like Atlan and Databricks)
+- **Snowflake:** Horizon (catalog), semantic views, and Cortex Agents on top of the data.
+- **Microsoft Fabric:** OneLake (data), Purview (catalog and governance), and Fabric data agents.
+- **Google:** Looker's LookML (semantic layer), Dataplex (catalog), and BigQuery agents.
+- **Palantir Foundry:** the Ontology, which acts as semantic layer and action layer in one.
+- **Semantic-layer specialists:** dbt Labs (MetricFlow and the dbt MCP server), Cube, AtScale.
+- **Catalogs:** Collibra, Alation, DataHub (Acryl), Select Star, data.world (now part of ServiceNow).
 
-I checked that the script parses but didn't view the page in a browser. If the diagram looks wrong on a narrow screen, tell me.
+### Memory for user-facing chat (like Mem0)
+- **Zep:** built on Graphiti, a temporal graph.
+- **Letta:** formerly MemGPT, with memory paging and sleep-time compute.
+- **Others:** Supermemory, Cognee, LangMem (LangChain).
+- **Built into assistants:** ChatGPT memory and Claude memory.
+
+### Team and work context (like Notion)
+- **Glean:** a knowledge graph across all company apps. This is the closest match to "context layer as the product."
+- **Microsoft 365 Copilot:** runs on Microsoft Graph.
+- **Atlassian Rovo:** the Teamwork Graph.
+- **Google Agentspace / Gemini Enterprise.**
+- **Others:** Slack AI, Dropbox Dash, Guru.
+
+### Code context (missing from your list)
+- **Sourcegraph** (Amp), **Augment Code** (its "context engine"), Greptile, Unblocked.
+- **DeepWiki** (Cognition): an LLM wiki compiled from a repo, the same idea as the wiki in our design.
+
+### Personal context (the second-brain side)
+- **Limitless** (formerly Rewind, now owned by Meta), Granola (meeting context), Mem, Tana, and Obsidian with AI plugins.
+
+### Plumbing underneath all of them
+- **Retrieval and parsing:** LlamaIndex (LlamaCloud), Contextual AI, Vectara, Unstructured.
+- **Web context:** Firecrawl, Exa.
+- **Vector stores:** Pinecone, Turbopuffer, Weaviate.
+- **Delivering context and tools to agents:** MCP, Composio, Arcade.
+
+**The pattern:** the big platforms bundle the context layer next to data they already own, so their context mostly covers their own data. Startups win by being a **neutral layer across many sources**: Atlan, Glean and Mem0 each sit across systems they don't own. In your in/keep/out model, almost all of them sell **in and out**. **Keep** (consolidation, supersession, governed wiki) is the least served, which matches the gap we found earlier.
+
+This list comes from my knowledge, which runs to mid-2026, and acquisitions and rebrands in this space move fast. Want me to run `/last30days` on "context layer" to catch newer entrants?
+
+### 27 · **user:**
+
+Code context -- seems to be missing context from where decisions made ??
+CMIIW
+
+### 28 · **assistant:**
+
+Yes, mostly. Code-context tools index **what the code is**, not **why it ended up that way**. The code only shows the choice that won: rejected alternatives, constraints and trade-offs never show up in it.
+
+### Where the "why" actually lives
+- PR discussions and review threads
+- Slack arguments, meetings, design docs, ADRs
+- Incidents and postmortems ("we cap retries at 30s because of PM-112")
+- **More and more, coding-agent sessions.** This one is new and the biggest.
+
+### Who partly covers it
+- **Unblocked:** pulls Slack, Jira, Confluence and PR history alongside the code. It's the closest to answering "why."
+- **Greptile and Sourcegraph:** some PR and history awareness, but still centred on the code.
+- **The traditional fix:** git blame → PR description → ADR. It works only when people actually wrote those down.
+
+### The gap that's opening
+With coding agents, **decisions get made inside the session**: "use Redis, not Postgres, because of the latency budget." Then the session is thrown away and **only the diff survives.** The why is now captured *less* than before, at exactly the moment more code is being written by agents.
+
+That's your own thesis from earlier: **sessions are the core primitive, and decisions are the most valuable thing to extract from them.**
+
+### What it would look like
+```
+session ──extract──▶ decision node ──[implemented_in]──▶ commit / PR / file
+   │                    │ rejected alternatives
+   │                    │ constraints
+   └──evidence──────────┘ [supersedes] older decision
+```
+Then a question like "why is this function like this?" goes from blame → commit → decision → session evidence.
+
+**The hard parts:**
+- Separating real decisions from passing chatter
+- Session privacy, since sessions are personal
+- Decisions going stale once the code changes and the decision doesn't
+
+Want to push this further as a product idea, for example with the intuition panel?
+
+### 29 · **user:**
+
+is there any session itelligence based context layer ?
+
+### 30 · **assistant:**
+
+Partly. Pieces exist, but I didn't find anyone selling the full thing: **sessions from many people and agents → extracted decisions → a governed context layer the team shares.** What's out there falls into four tiers:
+
+**1. An agent's memory of its own sessions** (it learns from its own past)
+- **Salesforce Agentic Memory:** extraction runs during sessions, and episodic memory records topics, decisions, actions and outcomes.
+- **Asana AI Teammates:** a memory layer users can inspect and edit, loaded before each task.
+- **Anthropic:** a third-party post describes a research-preview "dreaming" feature in Managed Agents that reviews sessions and curates memories. I couldn't confirm that on Anthropic's own pages.
+- **Letta, Zep and Mem0** do the same for chat apps.
+
+**2. Continuity for one developer across coding sessions** (open source)
+- **context-historian:** captures session state and keeps a `DECISIONS.md` that records when each decision first appeared and whether it was later superseded. This is the closest match to your idea, but it's built for one developer.
+- **agent-session:** per-task plans, decisions, assumptions and checkpoints, with hand-offs between sessions.
+- Claude Code's own auto-memory (what this session is using) belongs here too.
+
+**3. Team context layers that ingest sessions alongside other sources**
+- **Unblocked** and **ZeroShot (BuildBetter)** advertise memory of decisions and sessions shared across agents. **Augment** also writes about memory shared across agents in an organization. These are vendor claims I haven't verified.
+
+**4. Proposals only**
+- **GitLab Duo:** a feature request for agent memory of team standards and past decisions. It hasn't shipped.
+
+**What nobody covers yet:** extracting decisions from sessions **across people and agents**, linking them to commits and PRs, keeping a **governed wiki with permissions carried through**, and handling **supersession**. Tier 1 remembers only its own past, tier 2 covers one developer, and tier 3 treats sessions as just one more source.
+
+**A useful counterpoint:** Unblocked argues that memory built from sessions alone misses decisions made in Slack and tickets. That fits your original framing: **sessions + context files**, not sessions alone.
+
+The search results were mostly vendor blogs, so check any of these before relying on it.
+
+Sources:
+- [context-historian](https://github.com/natgalla/context-historian)
+- [voku/agent-session](https://github.com/voku/agent-session)
+- [Unblocked: The context layer for AI coding agents](https://getunblocked.com/blog/context-layer-ai-agents/)
+- [Unblocked: What memory from sessions can't see](https://getunblocked.com/blog/anthropic-agent-memory-what-session-memory-misses/index.md)
+- [ZeroShot: system context for AI agents](https://tryzeroshot.com/blog/give-ai-agents-system-context-service-ownership)
+- [Augment: cross-agent organizational memory](https://www.augmentcode.com/guides/cross-agent-organizational-memory)
+- [Augment: agent memory vs context engineering](https://www.augmentcode.com/guides/agent-memory-vs-context-engineering)
+- [Salesforce Agentic Memory](https://developer.salesforce.com/docs/data/agentic-memory-context/guide/agentic-memory-about.html)
+- [Salesforce memory extraction](https://developer.salesforce.com/docs/data/agentic-memory-context/guide/agentic-memory-summary-generation.html)
+- [Asana AI Teammates memory](https://asana.com/inside-asana/ai-teammates-turn-work-into-reusable-information)
+- [GitLab Duo memory work item](https://gitlab.com/groups/gitlab-org/-/work_items/20966)
+- [Agent memory architecture (DEV)](https://dev.to/sebastian_chedal/agent-memory-architecture-from-scratch-pad-to-institutional-knowledge-305m)
+- [Four memory layers for coding agents (enola)](https://enola.tech/blog/four-memory-layers-coding-agent)
+
+### 31 · **user:**
+
+no one is doing a unified central context layer... either people context + repo context or session context but not both
+
+### 32 · **assistant:**
+
+Mostly right, with one caveat and a reason it hasn't happened yet.
+
+**The caveat:** Unblocked *claims* both sides: Slack, Jira and PRs plus memory of sessions across agents. Glean, Rovo and M365 Copilot are unified for people and work, but have no session intelligence. Before calling it a gap, test Unblocked directly to see how deep its session support really goes.
+
+**Why nobody has done both:**
+- **The sessions are scattered.** Claude Code, Cursor, Codex and Devin each keep their own session logs locally or in their own cloud, with no shared format. People-context companies can't reach them.
+- **Sessions are private by default.** They're personal scratch space full of half-thoughts. Putting them in a central store raises a trust problem before it raises a technical one.
+- **Everyone guards their own data.** Glean's advantage is connectors; the harness vendors' advantage is the sessions. Neither has a reason to feed the other.
+- **The harness vendors are moving first,** with memory and dreaming built into their own agents, but only within their own walls.
+
+**What that means for you:**
+- **The opportunity:** a neutral layer that works across harnesses. Sessions from any agent plus team context files, with decisions as the unit of knowledge.
+- **The threat:** if Anthropic or Cursor ship "team memory," single-harness teams won't need a third party. Your defensible ground is **teams that use several harnesses**, plus **governance**: permissions carried through derivation, and review on the wiki.
+- **The obvious starting point:** a session format and exporter that works across harnesses, using hooks and log readers, like the golden script we just used. Own the input, then build the layer on top.
+
+The open question: will developers let their sessions leave their own machine? Want to pressure-test that with the intuition panel?
