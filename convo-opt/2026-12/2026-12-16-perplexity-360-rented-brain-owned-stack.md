@@ -6,7 +6,7 @@ kind: distilled
 derived_from: convo/2026-12/2026-12-16-perplexity-360-rented-brain-owned-stack.md
 captured: "2026-12-16T05:37:15Z"
 model: claude-opus-5-5
-source_sha256: 4eda07b1f2eea5d945b95363cc0474143e8e55c8b5f4205d74df0a3d67c2d39f
+source_sha256: 20b1922b38a8c4a380a87d6f85243164ecf825199ffd04f1567d8a024103d451
 ---
 
 ### 1 · **user:**
@@ -262,7 +262,9 @@ so its suited for shallow intelligence but connecting work (across sources)
 
 Connecting can produce real insight too. "This customer stopped buying" and "they had two bad support tickets" are trivial apart, but together they tell you what to do.
 
-Perplexity fits when the answer already exists but is scattered. It adds less when the answer has to be invented.
+**Perplexity fits when the answer already exists but is scattered.** It adds less when the answer has to be invented.
+
+**Quick test:** if a smart intern with a browser, your logins and a day could do it, and you could check the result in ten minutes, it's a good fit.
 
 [t12, t14]
 
@@ -337,13 +339,13 @@ This is a lean, not a wall: at 5 lookups they're about equal, while at 500 the d
 <!-- golden:questions -->
 ## Think on it
 
-Perplexity began as a search tool that answers with sources, and now sells AI workers that finish tasks. The conversation asked which jobs suit it, and why you'd choose it over Claude.
+Perplexity is built for wide work: the same questions asked about many items, with answers scattered across outside sources. Claude leans toward deep work in one place, and since both search the web, what separates them is the bottleneck each was built to remove.
 
-- Why would Perplexity, known for answering questions, now want you to hand over whole outcomes that take days? [t2]
-- For tracking competitor prices, when is Perplexity's finished deck worth less than Firecrawl's nightly raw data? [t4]
 - Why does Perplexity help when an answer is scattered across sources, but less when it must be invented? [t14]
+- Why can two trivial facts, a lost customer and two bad support tickets, become an insight once joined? [t14]
+- Why is checking 200 suppliers for lawsuits a better Perplexity job than redesigning one system? [t14, t22]
+- If Claude also searches the web, why might Perplexity's own index matter at 500 lookups but not 5? [t20, t24]
 - If Claude Opus does 60 to 70% of Perplexity's agent work, what are customers paying Perplexity for? [t16]
-- Claude searches the web too, so when does Perplexity owning its own index actually matter? [t20]
-- Why does checking 200 suppliers for lawsuits suit Perplexity better than redesigning one system? [t14, t22]
-- Why might Perplexity and Claude tie at 5 lookups but differ at 500? [t24]
-- If every agent platform has the same features, which bottleneck was yours built to remove? [t24]
+- What happens to Perplexity if Anthropic, its main supplier, wins customers with its own worker, Claude Cowork? [t20]
+- Perplexity sells finished outcomes but bills for effort, so who pays when a run disappoints? [t16]
+- If agent platforms' feature lists all converge, which bottleneck should you compare them on? [t24]
