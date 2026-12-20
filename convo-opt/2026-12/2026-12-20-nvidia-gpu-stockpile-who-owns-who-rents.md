@@ -6,7 +6,7 @@ kind: distilled
 derived_from: convo/2026-12/2026-12-20-nvidia-gpu-stockpile-who-owns-who-rents.md
 captured: "2026-12-20T08:58:47Z"
 model: claude-opus-5-5
-source_sha256: 7b8f22378c58144fbb2677625ba34ceec354d5626c599e1f9e4d1f00af90ed7b
+source_sha256: 3b1d54716388e8e572cfcb63c5fa49c82d4f61f49c299e4046e7850a7a23a101
 ---
 
 ### 1 · **user:**
@@ -507,6 +507,31 @@ The two columns differ because one newer Nvidia chip counts as about 2.5 H100e.
 
 [t10]
 
+### 11 · **user:**
+
+whats the throughput of tsmc for nvidia chip manufacturing
+
+[t13]
+
+### 12 · **assistant:**
+
+**Roughly 0.5M Nvidia AI chips a month now, with packaging capacity for about 1M a month by the end of 2026.** TSMC and Nvidia publish neither figure, so both rest on outside estimates.
+
+| Measure | Rate |
+|---|---|
+| Nvidia AI chips delivered | about 480,000 a month in Q2 2026, up 42% in a year |
+| TSMC packaging capacity, all customers | about 130,000 wafers a month by end of 2026 |
+| Nvidia's share of it | about 60%, or roughly 78,000 wafers a month |
+| What that share could yield | about 1M chips a month |
+
+**Packaging is the tighter step.** That's where TSMC joins the processor to its memory, and the company said in October that it's still short of capacity.
+
+The 1M is a ceiling, not a forecast. Memory supply, yields and the switch to Rubin all hold output below it. The weakest input is chips per wafer, put at about 13 from a JPMorgan estimate.
+
+In power terms, one quarter of deliveries is enough to fill roughly 4 GW of data centers.
+
+[t14]
+
 <!-- golden:questions -->
 ## Think on it
 
@@ -516,7 +541,7 @@ The conversation worked out who holds the world's AI chips, who only rents them,
 - Why will Nvidia lend its newest systems to regional clouds instead of selling them? [t2]
 - What happens to Nvidia if one of the five US giants holding most of its chips pauses orders? [t4]
 - Why has South Korea received only about 53,000 of the 260,000 GPUs announced for it? [t4]
-- If OpenAI and Anthropic mostly rent their chips, how much power do their landlords hold? [t6]
 - How can a lab announce 1 GW of chips when its confirmed cash rents about 23 MW? [t6]
 - If 1 GW of AI site costs about $28B, who can still afford to own? [t8]
 - Why does "17.5M" mean computing power, when the US has only about 7M Nvidia GPUs? [t10]
+- Why could TSMC package about 1M Nvidia chips a month, when only about 480,000 are arriving? [t14]

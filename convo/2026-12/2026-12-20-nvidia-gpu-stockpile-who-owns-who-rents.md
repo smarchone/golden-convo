@@ -10,12 +10,12 @@ model: claude-opus-5-5
 session_id: 766ab6bd-2579-4771-810b-55a656ae7a64
 source_path: ~/.claude/projects/-Users-smarch-Documents-proj-claude-spark-2brain-reports/766ab6bd-2579-4771-810b-55a656ae7a64.jsonl
 started: "2026-12-20T07:09:09.827Z"
-captured: "2026-12-20T08:59:34Z"
+captured: "2026-12-20T09:07:12Z"
 cwd: ~/Documents/proj/claude/spark/2brain/reports
 mode: "skill:productivity:report-360"
-turns: 10
+turns: 14
 complete: true
-golden_turns: [4, 6, 8, 10]
+golden_turns: [4, 6, 8, 10, 14]
 labels: [platforms, competitive-analysis, geopolitics]
 status: raw
 ---
@@ -578,3 +578,66 @@ So the US has **about 7M Nvidia GPUs**, or about 16M AI chips of all kinds. Many
 - **How the 17.5M splits:** about 14.9M H100e of it is at US sites.
 - **The real number today is higher:** the table stops at June 2026. It also counts chips that arrived, not chips confirmed to be running.
 - **It's an estimate:** for all AI chips, Epoch's US range is 13.8M to 24.5M H100e.
+
+### 11 · **user:**
+
+/golden along with the report as chat turns
+
+### 12 · **assistant:**
+
+Earlier 360 sessions are already in the repo, so I'm checking how those included their report, to match.
+
+Past sessions embed the full report in the turn that delivered it, with a note, and fold it in the distilled version. I'm doing the same with all three reports.
+
+Verified, with nothing private found beyond the home paths the script already shortened. Publishing now.
+
+The session is saved, merged and public, with all three reports included in the chat turns.
+
+- **Blog:** https://smarchone.github.io/golden-convo/#2026-12-20-nvidia-gpu-stockpile-who-owns-who-rents/opt (a new page can take a minute or two to appear)
+- **PR:** https://github.com/smarchone/golden-convo/pull/117 (its Revert button undoes everything)
+
+**How the reports appear**
+- **Full transcript:** each report follows the reply that delivered it, with a note saying it was added when the session was saved.
+- **Distilled version:** each report is folded under a "Read the full report" toggle.
+- **Small edits to those copies:** links between the three reports became plain text, because they would be dead on the site. I also adjusted some bold labels so they don't show up as speakers.
+- **Stockpile report:** this is the final version, so it already has the power and cost table you asked for a turn later.
+
+**The why is my wording**, marked as suggested because you didn't give one:
+
+> Nobody publishes who holds the AI chips, but you can triangulate it: five clouds own the pile, labs rent it, and every headline needs the question running, contracted or announced?
+
+**Redactions:** I made none by hand. The script shortened your home folder to `~`, and my check for your name, email and other private paths found only the usual session path in the header.
+
+From here on, I'll split slow commands into independent parts and run them in parallel, without skipping any checks.
+
+### 13 · **user:**
+
+whats the throughput of tsmc for nvidia chip manufacturing
+
+### 14 · **assistant:**
+
+I'll look up current wafer and packaging figures, and cross-check them against the chip shipments I already have.
+
+**TSMC currently turns out roughly 0.5M Nvidia AI chips a month, and its packaging capacity could support about 1M a month by the end of 2026.** TSMC and Nvidia publish neither figure. The first is based on Epoch AI's estimate of chips arriving, and the second is my calculation from analyst estimates.
+
+| Measure | Rate | Basis |
+|---|---|---|
+| **Nvidia AI chips delivered** | 1.43M in Q2 2026, or about 480,000 a month | Epoch AI estimate |
+| **Growth** | up 42% in a year (1.01M in Q2 2025) | Same data |
+| **TSMC packaging capacity, all customers** | about 130,000 wafers a month by end of 2026 (estimates run 105,000–140,000) | Analysts |
+| **Nvidia's share of it** | about 60%, or roughly 78,000 wafers a month | Analysts, my arithmetic |
+| **What that share could yield** | about 1M chips a month | My estimate, at about 13 chips per wafer |
+
+**Where the limit is**
+- **Packaging is the tighter step.** This is CoWoS, where TSMC joins the processor to its memory. TSMC said in October that it's still short of this capacity.
+- **Making the processors takes fewer wafers.** Each Nvidia chip uses two large dies, and a wafer gives about 50–60 good ones. So 480,000 chips need only about 16,000–19,000 wafers a month.
+
+**In power terms:** Q2's chips equal about 3.6M H100e, enough to fill roughly 4 GW of data centers in one quarter.
+
+**How far to trust it**
+- **The 1M is a ceiling, not a forecast.** Memory supply, yields and the switch to Rubin all hold output below it. Some of the packaging may also go to other Nvidia products.
+- **Deliveries lag production** by a few months, so today's output is probably above 480,000 a month.
+- **Chips per wafer is the weakest input.** I derived it from a JPMorgan estimate of about 8M chips from 595,000 wafers in 2026. Rubin's number may differ.
+- **Nvidia's 2026 wafer total is disputed.** Estimates run from 595,000 to 850,000.
+
+Sources: [packaging capacity](https://www.ancapex.io/research/cowos-capacity-2026-2027), [Nvidia's allocation](https://markets.financialcontent.com/stocks/article/tokenring-2026-1-23-the-great-packaging-surge-tsmc-targets-150000-cowos-wafers-to-fuel-nvidias-rubin-revolution), [chips per wafer](https://x.com/jstwng/status/2043548372016279859), [TSMC's Q3 call](https://www.vlsi.kr/en/tsmc-q3-2026-earnings-18-facts-en/), [Epoch chip arrivals](https://epoch.ai/data/ai-chip-imports). I read all but Epoch's data through search summaries, so check the originals before quoting them.
