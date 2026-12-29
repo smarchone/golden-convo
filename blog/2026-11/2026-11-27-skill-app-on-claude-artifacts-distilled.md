@@ -3,6 +3,7 @@ schema: 1
 id: 2026-11-27-skill-app-on-claude-artifacts-distilled
 title: Hosting a skill-based conversation app on Claude artifacts
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-11/2026-11-27-skill-app-on-claude-artifacts-distilled.md
 captured: "2026-12-04T07:09:22Z"
 source_sha256: 2e2fb1023683fa9804c2dac59b1eb7f453e53501f2a7480b3b949d4ea37a6014

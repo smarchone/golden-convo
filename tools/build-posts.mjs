@@ -22,7 +22,7 @@ function post(path) {
   if (!fm.title || !fm.captured) throw new Error(`${path}: frontmatter needs title and captured`);
   const meta = Object.fromEntries(KEEP.filter(k => fm[k] != null).map(k => [k, fm[k]]));
   const opt = optPath(path), blog = blogPath(path);
-  return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta, ...(existsSync(opt) && { opt }), ...(existsSync(blog) && { blog }) };
+  return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta, ...(existsSync(opt) && { opt }), ...(existsSync(blog) && { blog, ...blogMeta(blog) }) };
 }
 
 // Every convo/<YYYY-MM>/<file>.md in the repo.
@@ -31,6 +31,15 @@ const CONVO = 'convo';
 export const optPath = path => path.replace(/^convo\//, 'convo-opt/');
 // Its blog post: convo/2026-12/x.md -> blog/2026-12/x.md
 export const blogPath = path => path.replace(/^convo\//, 'blog/');
+const TOPICS = JSON.parse(readFileSync('topics.json', 'utf8'));
+// What the index shows for a post: its title (what the conversation found) and its one topic, from topics.json.
+function blogMeta(path) {
+  const raw = readFileSync(path, 'utf8'), m = raw.match(/^---\n([\s\S]*?)\n---/), title = raw.match(/^# (.+)$/m);
+  const topic = m && (yaml.load(m[1]) || {}).topic;
+  if (!title) throw new Error(`${path}: no '# ' title`);
+  if (!TOPICS.includes(topic)) throw new Error(`${path}: topic must be one of topics.json, found ${topic}`);
+  return { blogTitle: title[1], topic };
+}
 function sessionFiles() {
   return readdirSync(CONVO, { withFileTypes: true })
     .filter(d => d.isDirectory() && /^\d{4}-\d{2}$/.test(d.name))

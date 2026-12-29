@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-13-peer-swarms-vs-verifier-anchored-swarms-where-ne
 title: "Peer swarms vs verifier-anchored swarms: where neural-swarms fits"
 kind: blog
+topic: Verification
 derived_from: convo/2026-12/2026-12-13-peer-swarms-vs-verifier-anchored-swarms-where-ne.md
 captured: "2026-12-13T19:28:42Z"
 source_sha256: b85d6a8645ebcdf8f4ae875311d5a972800fc7e408ed915c7a1ed191ef3bd3da

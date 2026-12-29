@@ -3,6 +3,7 @@ schema: 1
 id: 2026-09-22-build-vs-buy-mixpanel-confluent
 title: "Build vs buy: buy Mixpanel; buy managed Kafka but unbundle Confluent"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-09/2026-09-22-build-vs-buy-mixpanel-confluent.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: b6194498b8e247794e57c709703078618b7450a51231646205e966cc9f7d5370

@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-20-ai-chip-supply-chain-wafers-to-h100e
 title: "AI chips from wafer to H100e: ASML gates the leading edge, final training runs use under 10% of lab compute, and China splits work across Nvidia and Ascend"
 kind: blog
+topic: AI Compute
 derived_from: convo/2026-12/2026-12-20-ai-chip-supply-chain-wafers-to-h100e.md
 captured: "2026-12-20T09:35:29Z"
 source_sha256: 4308c2885b5db1968b709ed5047b9471a5bb1f86ce9ca7e12f8bf5d6ca3829e6

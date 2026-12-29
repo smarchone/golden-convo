@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-18-a-swarm-is-a-search-over-a-graph-of-claims-and-t
 title: A swarm is a search over a graph of claims, and the verifier decides how far it scales
 kind: blog
+topic: Agent Orchestration
 derived_from: convo/2026-12/2026-12-18-a-swarm-is-a-search-over-a-graph-of-claims-and-t.md
 captured: "2026-12-18T19:51:10Z"
 source_sha256: f53013bb3a3025b4e8d1596b25168db81c6973c3505fd9b4938ed0d4a5200dc5

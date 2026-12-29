@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-12-firecrawl-alexandria-from-scraping-the-web-to-li
 title: "Firecrawl Alexandria: from scraping the web to licensing it for agents"
 kind: blog
+topic: Context Engineering
 derived_from: convo/2026-12/2026-12-12-firecrawl-alexandria-from-scraping-the-web-to-li.md
 captured: "2026-12-12T17:30:10Z"
 source_sha256: 62a3b14723104ad96d53d357396519282a9f3f812065b296860df2cd29925dcf

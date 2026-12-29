@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-23-agent-governance-layers-and-the-converging-agent
 title: Agent governance layers and the converging agent infra stack (Google, AWS, Vercel, Cloudflare)
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-10/2026-10-23-agent-governance-layers-and-the-converging-agent.md
 captured: "2026-12-04T07:09:13Z"
 source_sha256: 415a132eb764bfb1bef48be213fe137080449189ffcd58aca862c4e5712f9a4a

@@ -3,6 +3,7 @@ schema: 1
 id: 2026-11-03-lightweight-browser-moba-poc-shape-feel-dial-and
 title: "Lightweight browser MOBA: POC shape, feel dial, and buildable stack"
 kind: blog
+topic: System Design
 derived_from: convo/2026-11/2026-11-03-lightweight-browser-moba-poc-shape-feel-dial-and.md
 captured: "2026-12-04T07:09:22Z"
 source_sha256: ea05c5d0a78901a3002cbe1887ae609bcb1d5410840e65e8a87adcda3bb63fd3

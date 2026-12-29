@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-16-personal-ai-agents-persistence-not-judgment
 title: "Personal AI agents: a remote worker good at persistence, weak at judgment"
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-12/2026-12-16-personal-ai-agents-persistence-not-judgment.md
 captured: "2026-12-16T18:10:54Z"
 source_sha256: c341a18d7f9663f60ad875b2e13193c12436d95d42dc02a8c2967414c921939f

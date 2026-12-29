@@ -3,6 +3,7 @@ schema: 1
 id: 2026-11-13-cloudflare-hobby-agent-chat-stateless-worker-bro
 title: "Cloudflare hobby agent chat: stateless Worker + browser history, neurons are the only real limit"
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-11/2026-11-13-cloudflare-hobby-agent-chat-stateless-worker-bro.md
 captured: "2026-12-04T07:09:13Z"
 source_sha256: 1a6e8c961571d30078ee52f762c064800b3eeb0089f99730888f02ac31cdcedb

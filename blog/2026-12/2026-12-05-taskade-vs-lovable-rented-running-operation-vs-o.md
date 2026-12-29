@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-05-taskade-vs-lovable-rented-running-operation-vs-o
 title: "Taskade vs Lovable, HubSpot Free and n8n: rented running operation vs owned code vs plumbing"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-12/2026-12-05-taskade-vs-lovable-rented-running-operation-vs-o.md
 captured: "2026-12-05T21:44:52Z"
 source_sha256: f0cedfd847d7fd5d8ca214ca010470b2b7f3e21c308bfafbeaa6dd977a829ddb

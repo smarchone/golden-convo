@@ -3,6 +3,7 @@ schema: 1
 id: 2026-11-14-how-an-agentic-pipeline-produces-consistent-educ
 title: How an agentic pipeline produces consistent educational YouTube Shorts
 kind: blog
+topic: System Design
 derived_from: convo/2026-11/2026-11-14-how-an-agentic-pipeline-produces-consistent-educ.md
 captured: "2026-12-04T07:09:12Z"
 source_sha256: dd6268b76942c1cf1c84af89ec04706dc4d4b1d9905c830bc4e2de5903752404

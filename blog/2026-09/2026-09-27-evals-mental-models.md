@@ -3,6 +3,7 @@ schema: 1
 id: 2026-09-27-evals-mental-models
 title: "Evals mental models: context is signal, evals are verification"
 kind: blog
+topic: Verification
 derived_from: convo/2026-09/2026-09-27-evals-mental-models.md
 captured: "2026-12-04T07:09:13Z"
 source_sha256: ab9939af66b8e6f331b1a766a284ac3fbb4aca7ac1b7bc6ce4c3e61ca47dfee5

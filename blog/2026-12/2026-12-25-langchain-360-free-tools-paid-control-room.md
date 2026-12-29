@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-25-langchain-360-free-tools-paid-control-room
 title: "LangChain 360: free tools to build agents, a paid control room to run and fix them"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-12/2026-12-25-langchain-360-free-tools-paid-control-room.md
 captured: "2026-12-25T09:22:23Z"
 source_sha256: aff1c741be184b52b91af2bbd7fa0ce75c666c1dbc949a56383d094cdfa39d04

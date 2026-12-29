@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-27-oratory-voice-agent-sparring-partner-plus-coach
 title: "Oratory practice agent: speech-to-speech sparring partner plus a separate coach, and session length drives cost"
 kind: blog
+topic: Learning
 derived_from: convo/2026-12/2026-12-27-oratory-voice-agent-sparring-partner-plus-coach.md
 captured: "2026-12-27T17:15:52Z"
 source_sha256: 6be0a6d8066cd4bb4fb5aa66912423b1336a2628e0ce1746cdd3e30255811462

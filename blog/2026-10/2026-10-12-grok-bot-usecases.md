@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-12-grok-bot-usecases
 title: Grok Bot — single-job agents sharing one always-on cloud computer logged in as you
 kind: blog
+topic: Agent Orchestration
 derived_from: convo/2026-10/2026-10-12-grok-bot-usecases.md
 captured: "2026-12-04T07:09:13Z"
 source_sha256: cccf57fcf3024bcbb6b70ff1353b49f8eebc94b2cab865e76e7a630cdd20029d

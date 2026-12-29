@@ -10,6 +10,7 @@ convo-opt/<YYYY-MM>/
 blog/<YYYY-MM>/
   <YYYY-MM-DD>-<slug>.md     the same conversation as a blog post: what it found, by section (optional)
 index.json                   whitelist: the session paths the site publishes
+topics.json                  the topics a blog post can have; the index groups by them
 index.html                   the site: renders the .md files in the browser
 tools/build-posts.mjs        writes posts.json (each listed session's frontmatter) at deploy time
 tools/serve.mjs              local preview: static files plus posts.json built per request
@@ -22,7 +23,7 @@ The sessions live only under `convo/`, so a second brain or notes vault can syml
 
 ## Site
 
-The index renders from `posts.json`, one small file with each listed session's title, why, date, golden turns and tags. A session's `.md` is fetched only when it is opened, then rendered with marked. `posts.json` is built by the pages workflow and never committed; pull requests run the same build, so a listed path that is missing or has broken frontmatter fails the check. A post has one control, **Blog | Full | Slide**: Blog is what the conversation found (offered only when a post exists, and the default from the index), Full is every turn of the transcript with golden turns marked, and Slide steps through the full transcript one exchange per screen.
+The index lists posts by month, then topic, under the title of what each one found; the topics beside it (above it on a narrow screen) filter it. On a wide screen a post opens beside the list, on a narrow one alone; `✕` or Esc closes it, and the button at the top left hides the list. Blog, Full and Slide share that layout and one column width. The index renders from `posts.json`, one small file with each session's titles, topic, why, date, golden turns and tags. A session's `.md` is fetched only when it is opened, then rendered with marked. `posts.json` is built by the pages workflow and never committed; pull requests run the same build, so a listed path that is missing or has broken frontmatter fails the check. A post has one control, **Blog | Full | Slide**: Blog is what the conversation found (offered only when a post exists, and the default from the index), Full is every turn of the transcript with golden turns marked, and Slide steps through the full transcript one exchange per screen.
 
 Preview locally with `npm install` once, then `npm run dev`, and open `http://localhost:8000`. It builds `posts.json` on every request, so the preview loads like the deployed site and picks up edits on reload. A plain `python3 -m http.server` also works, but without `posts.json` the page falls back to fetching every listed `.md` up front. The index shows only the sessions listed in `index.json`, so listing one means adding its path there. A session left out stays off the index but is still built into `posts.json` as `unlisted`, so its direct link (`#<id>`) opens; anyone with the link can read it, and the file is public in the repo either way.
 
@@ -34,7 +35,7 @@ A session can have a blog post at `blog/<YYYY-MM>/<id>.md`, derived from the tra
 
 `/golden` writes it, and its `--verify-blog` checks the shape (parts, order, limits, no turn references), then stamps the transcript's sha256 (`source_sha256`) so a stale one can be spotted. It doesn't check the facts.
 
-`#<id>/blog` opens the post, and index titles link there when it exists. The transcript stays the source of truth: `#<id>`, `#<id>-t4` and `<id>.md` always open it. Older links to the distilled version (`#<id>/opt`, `#<id>-d4`) open the post, or Full when there is none. The build also writes the post as `<id>.blog.md`.
+Each post has one `topic:` in its frontmatter, from `topics.json`; the build fails on any other. `#<id>/blog` opens the post, and index titles link there when it exists. The transcript stays the source of truth: `#<id>`, `#<id>-t4` and `<id>.md` always open it. Older links to the distilled version (`#<id>/opt`, `#<id>-d4`) open the post, or Full when there is none. The build also writes the post as `<id>.blog.md`.
 
 ## Distilled conversations
 

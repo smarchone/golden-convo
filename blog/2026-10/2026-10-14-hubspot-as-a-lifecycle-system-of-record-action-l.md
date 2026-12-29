@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-14-hubspot-as-a-lifecycle-system-of-record-action-l
 title: HubSpot as a lifecycle system of record + action, learned in 7 shots and turned into a CEO pitch
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-10/2026-10-14-hubspot-as-a-lifecycle-system-of-record-action-l.md
 captured: "2026-12-04T07:09:22Z"
 source_sha256: ac4f407b5db0713edf765a1317c199d1ab517e2a536012822e19fd2932d99b80

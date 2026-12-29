@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-20-nvidia-gpu-stockpile-who-owns-who-rents
 title: "Who holds the AI chips: five US clouds own most, labs rent, and 1M H100e is about 1.1 GW and $32B"
 kind: blog
+topic: AI Compute
 derived_from: convo/2026-12/2026-12-20-nvidia-gpu-stockpile-who-owns-who-rents.md
 captured: "2026-12-20T08:58:47Z"
 source_sha256: 3b1d54716388e8e572cfcb63c5fa49c82d4f61f49c299e4046e7850a7a23a101

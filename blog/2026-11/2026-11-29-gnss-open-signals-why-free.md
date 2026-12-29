@@ -3,6 +3,7 @@ schema: 1
 id: 2026-11-29-gnss-open-signals-why-free
 title: "GNSS open signals: broadcast physics, MEO vs GEO, and why nations give positioning away free"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-11/2026-11-29-gnss-open-signals-why-free.md
 captured: "2026-12-04T07:30:00Z"
 source_sha256: 7eefc419b186425cf480173206a11ee5b709e621637d1c37484c3fbb3fbf3aa1

@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-25-langchain-evolution-free-layer-thins
 title: "LangChain's evolution: each fix exposed the next bottleneck, and the paid layer moved down into traces and runtime"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-12/2026-12-25-langchain-evolution-free-layer-thins.md
 captured: "2026-12-25T09:09:35Z"
 source_sha256: f3dbba883acfcd7d7297e1bc428d7ff89ff9b9c02c2fcc74d196eb46f3a18e72

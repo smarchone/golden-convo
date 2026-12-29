@@ -3,6 +3,7 @@ schema: 1
 id: 2026-09-27-pi-harness-vs-agent-sdks
 title: "pi agent harness: a minimal loop vs agent SDKs and managed agents"
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-09/2026-09-27-pi-harness-vs-agent-sdks.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: 75ec188f3873346ab86c4411fd3e9f4b33d6b013ba0b7df7a09e6bbe54b6e49e

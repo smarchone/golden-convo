@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-16-perplexity-360-rented-brain-owned-stack
 title: "Perplexity 360: built for wide work across sources, not deep work in one place"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-12/2026-12-16-perplexity-360-rented-brain-owned-stack.md
 captured: "2026-12-16T05:37:15Z"
 source_sha256: 20b1922b38a8c4a380a87d6f85243164ecf825199ffd04f1567d8a024103d451

@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-02-vercel-vs-cloudflare-agent-stacks
 title: "Vercel vs Cloudflare: core abstractions, agent stacks, and why Cloudflare's edge compute evolved"
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-10/2026-10-02-vercel-vs-cloudflare-agent-stacks.md
 captured: "2026-12-04T07:09:22Z"
 source_sha256: 46b571467dcf80f67e3cf1116f0def82380a848cff1e516b06d39956ed4a8b20

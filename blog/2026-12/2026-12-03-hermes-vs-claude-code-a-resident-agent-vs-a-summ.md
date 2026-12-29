@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-03-hermes-vs-claude-code-a-resident-agent-vs-a-summ
 title: "Hermes vs Claude Code: a resident agent vs a summoned power tool"
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-12/2026-12-03-hermes-vs-claude-code-a-resident-agent-vs-a-summ.md
 captured: "2026-12-03T03:04:42Z"
 source_sha256: 4a53aeac66d5da0022c7d8446c5894906af561590709492fe49cd2b63b8cb85a

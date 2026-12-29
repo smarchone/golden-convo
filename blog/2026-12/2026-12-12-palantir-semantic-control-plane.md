@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-12-palantir-semantic-control-plane
 title: "Palantir: a central semantic and control plane over federated data"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-12/2026-12-12-palantir-semantic-control-plane.md
 captured: "2026-12-12T18:19:54Z"
 source_sha256: 84e89beb4b961fd88ac04973474644ef5317b16d45108149411a41c124a402a1

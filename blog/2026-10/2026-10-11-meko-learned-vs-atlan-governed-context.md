@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-11-meko-learned-vs-atlan-governed-context
 title: Meko turns mem0 into generic context infra; Atlan is governed data context
 kind: blog
+topic: Context Engineering
 derived_from: convo/2026-10/2026-10-11-meko-learned-vs-atlan-governed-context.md
 captured: "2026-12-04T07:09:22Z"
 source_sha256: 38b99fd706f64a0f480af287ab2f15c8369a19fed052ab8fb2d41ad1441adde0

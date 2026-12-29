@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-14-just-in-time-ontologies-cross-family-disagreemen
 title: "Just-in-time ontologies: cross-family disagreement turns agent misreadings into definitions"
 kind: blog
+topic: Verification
 derived_from: convo/2026-10/2026-10-14-just-in-time-ontologies-cross-family-disagreemen.md
 captured: "2026-12-04T07:09:13Z"
 source_sha256: 520b4d70f6a0bddb7e2d3c8abb1a8165f97011cb26c01e8417f86bb430514bb6

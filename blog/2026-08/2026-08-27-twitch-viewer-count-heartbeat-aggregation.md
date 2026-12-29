@@ -3,6 +3,7 @@ schema: 1
 id: 2026-08-27-twitch-viewer-count-heartbeat-aggregation
 title: Twitch viewer counts are sampled heartbeat aggregates, not exact counts
 kind: blog
+topic: System Design
 derived_from: convo/2026-08/2026-08-27-twitch-viewer-count-heartbeat-aggregation.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: 1c16bb5dbeb18d2ae7123f61fead416f7d6eb61cc3277c0e91c137e9d8824986

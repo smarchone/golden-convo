@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-12-uptimelabs-simulation-core
 title: Uptime Labs origin story — incident training through a simulation core
 kind: blog
+topic: Learning
 derived_from: convo/2026-10/2026-10-12-uptimelabs-simulation-core.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: a3343f624b7ae3ac7dfe6e7246156ec1c156c508d2bfa5e1846be7a3792ace27

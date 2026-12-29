@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-11-docker-agent-runtime-for-simple-agents
 title: Docker Agent (cagent) is an agent runtime + harness for simple, tool-heavy agents, not a workflow engine
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-10/2026-10-11-docker-agent-runtime-for-simple-agents.md
 captured: "2026-12-04T07:09:22Z"
 source_sha256: d0d64a25e5ac643eaf37c88ea3dcdbfeeca967046cb89c27594f2510749636b3

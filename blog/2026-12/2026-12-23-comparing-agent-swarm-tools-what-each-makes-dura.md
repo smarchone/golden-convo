@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-23-comparing-agent-swarm-tools-what-each-makes-dura
 title: "Comparing agent swarm tools: what each makes durable, and why verification is the shared gap"
 kind: blog
+topic: Agent Orchestration
 derived_from: convo/2026-12/2026-12-23-comparing-agent-swarm-tools-what-each-makes-dura.md
 captured: "2026-12-23T05:24:36Z"
 source_sha256: e83408678a275de109523aa1b9c83626f4866b44288541f3e10b23d88d88e539

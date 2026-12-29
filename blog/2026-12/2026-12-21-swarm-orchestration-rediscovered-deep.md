@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-21-swarm-orchestration-rediscovered-deep
 title: "Swarm orchestration rediscovered: every coordination concern moves out of the agent into the harness"
 kind: blog
+topic: Agent Orchestration
 derived_from: convo/2026-12/2026-12-21-swarm-orchestration-rediscovered-deep.md
 captured: "2026-12-21T04:49:22Z"
 source_sha256: e80924be1ff1c548d2915ee580bf8338d356b8178a5e2229bebbb15747de12c5

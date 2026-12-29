@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-23-paperclip-agent-orgs-who-actually-gets-value-and
 title: "Paperclip agent orgs: who actually gets value, and the control-plane mental model"
 kind: blog
+topic: Agent Orchestration
 derived_from: convo/2026-10/2026-10-23-paperclip-agent-orgs-who-actually-gets-value-and.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: 2851e6554ea6067e4d9e03afce658ecebe23d9e0fa3a09f2985acb59bb510ffa

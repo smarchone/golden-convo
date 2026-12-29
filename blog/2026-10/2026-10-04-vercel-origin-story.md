@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-04-vercel-origin-story
 title: "Vercel origin story: from ZEIT now to the AI cloud"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-10/2026-10-04-vercel-origin-story.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: e6e1e99f11eaf404931520552c4932b28b0963330e8ca69ca1365893dea6c074

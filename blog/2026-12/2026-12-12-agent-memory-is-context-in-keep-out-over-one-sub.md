@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-12-agent-memory-is-context-in-keep-out-over-one-sub
 title: Agent memory is context in, keep, out over one substrate with derived indexes
 kind: blog
+topic: Context Engineering
 derived_from: convo/2026-12/2026-12-12-agent-memory-is-context-in-keep-out-over-one-sub.md
 captured: "2026-12-12T20:11:50Z"
 source_sha256: 4ac0a7bd69e252e8d605c58fb223deeca310cefbdc44133a9168e2b76a80c183

@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-04-atlan-context-layer-origin
 title: "Atlan's context layer: from data catalog to context for AI agents"
 kind: blog
+topic: Context Engineering
 derived_from: convo/2026-10/2026-10-04-atlan-context-layer-origin.md
 captured: "2026-12-04T07:09:12Z"
 source_sha256: 1210b4a0d3eb95d3b7d55ee992a263d134dd573d0003810a14aec313b70be492

@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-12-meta-muse-spark-personal-ai-use-cases-learned-in
 title: Meta Muse Spark personal-AI use cases learned in 6 shots, distilled to one table
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-10/2026-10-12-meta-muse-spark-personal-ai-use-cases-learned-in.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: 8edad51f74453ccfa0b50cd6c254e93cb789e917b467da4cf2739483e97730be

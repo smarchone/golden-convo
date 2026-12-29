@@ -3,6 +3,7 @@ schema: 1
 id: 2026-12-24-salesforce-customer-state-machine
 title: "Salesforce is a customer state machine: AI eases configuration, so data, process and trust become the bottleneck"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-12/2026-12-24-salesforce-customer-state-machine.md
 captured: "2026-12-24T21:08:52Z"
 source_sha256: 92ab5417a7d289f9e4775630dbe1ee35d499976dcab39e58c1f27fb95cce98e8

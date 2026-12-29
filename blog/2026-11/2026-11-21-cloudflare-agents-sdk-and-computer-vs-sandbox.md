@@ -3,6 +3,7 @@ schema: 1
 id: 2026-11-21-cloudflare-agents-sdk-and-computer-vs-sandbox
 title: "Cloudflare agent runtime: Agents SDK on hibernating DOs (conversations vs Workflows graphs), plus Computer VFS vs Sandbox containers"
 kind: blog
+topic: Agent Runtime
 derived_from: convo/2026-11/2026-11-21-cloudflare-agents-sdk-and-computer-vs-sandbox.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: 19666eac3c112af45b1215b17c39d11675ec59c6b67a344c178b68f133f330ca

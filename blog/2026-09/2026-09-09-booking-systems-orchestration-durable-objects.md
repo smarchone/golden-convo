@@ -3,6 +3,7 @@ schema: 1
 id: 2026-09-09-booking-systems-orchestration-durable-objects
 title: "Booking systems from contention up: hold policy, per-leg inventory, intervals, orchestration vs choreography, Durable Objects vs durable execution"
 kind: blog
+topic: System Design
 derived_from: convo/2026-09/2026-09-09-booking-systems-orchestration-durable-objects.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: b707660c1bf064778fa84f79ee6c8c29f0cd88d53c779b1bf8824fdfe9797e42

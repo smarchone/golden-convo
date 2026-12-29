@@ -3,6 +3,7 @@ schema: 1
 id: 2026-10-04-cloudflare-origin-story
 title: "Cloudflare origin story: Project Honey Pot to a global network that runs code"
 kind: blog
+topic: Product Strategy
 derived_from: convo/2026-10/2026-10-04-cloudflare-origin-story.md
 captured: "2026-12-04T07:10:00Z"
 source_sha256: 13a5fbc7cbe6a67a1cfd3b7511102229065a60815b412457aa75e9e6877a57d0
