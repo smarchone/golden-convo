@@ -265,11 +265,35 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
 .toc .secs button { font-size: 11px; color: var(--ink-3); padding: 2px 8px; }
 .toc .secs li.on button { color: var(--accent); }
 
-/* ---------- Distilled: the same conversation in fewer, tighter turns, derived from the transcript ---------- */
-.distilled .prompt p + p { margin-top: .6em; }
-.cite { font: 11px/1 var(--mono); color: var(--ink-3) !important; background: var(--sunken); border: 1px solid var(--line); border-radius: 5px; padding: 2px 5px; white-space: nowrap; text-decoration: none !important; }
-.cite:hover { color: var(--accent) !important; border-color: var(--accent-line); }
-p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px; display: flex; gap: 4px; flex-wrap: wrap; }
+/* ---------- Blog: what the conversation found, by section ---------- */
+.transcript.post { max-width: 768px; width: 100%; color: var(--ink-2); }
+.post .vtitle { margin: 0 0 6px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.post h1 { margin: 0 0 10px; font: 700 24px/1.25 var(--sans); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.post .bmeta { margin: 0 0 22px; font: 12.5px var(--mono); color: var(--ink-3); }
+.post .lead-in { padding-bottom: 22px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.65; }
+.post .questions {
+  list-style: disc; margin: 0 0 18px; padding: 12px 20px 12px 36px; line-height: 1.55; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.post .questions li::marker { color: var(--ink-3); }
+.post .questions li { margin: 3px 0; }
+.post .lead-in p { margin: 0 0 10px; }
+.post .lead-in p:last-child { margin-bottom: 0; }
+.post .lead { color: var(--ink); }
+.post .caveat { font-size: 13px; color: var(--ink-3); }
+.post .md { font-size: 14.5px; line-height: 1.6; }
+.post .lead-in h2, .post .md h2, .post .md > h2:first-child {
+  margin: 28px 0 10px; font: 600 11.5px/1.4 var(--mono); color: var(--ink-3);
+  text-transform: uppercase; letter-spacing: .08em; scroll-margin-top: 8px;
+}
+.post .md li { margin: 6px 0; }
+.read-full {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px;
+  margin-top: 32px; padding: 14px 20px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--panel); color: var(--accent); font-weight: 550; text-decoration: none; transition: border-color .15s;
+}
+.read-full:hover { border-color: var(--accent-line); }
+.read-full small { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
 
 .peek {
   position: fixed; z-index: 40; padding: 8px 12px; border-radius: 8px; pointer-events: none;
@@ -407,20 +431,6 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 }
 .brief-why { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
 .brief-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
-/* ---------- Questions at the top of Short: think first, then read ---------- */
-.q-block { margin: 6px 0 4px; padding-top: 14px; border-top: 1px solid var(--line); }
-.q-context { margin: 0 0 14px; font-size: 14px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
-.q-label { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.questions { list-style: none; margin: 0; padding: 0; }
-.questions li {
-  position: relative; margin: 0 0 .45em; padding-left: 1.1em;
-  font-size: 14.5px; line-height: 1.45; color: var(--ink); text-wrap: pretty;
-}
-.questions li:last-child { margin-bottom: 0; }
-.questions li::before {
-  content: ""; position: absolute; left: 0; top: calc(.725em - 2px);
-  width: 4px; height: 4px; border-radius: 50%; background: var(--accent-line);
-}
 
 /* Multi-voice speaker chips in the left gutter & extracted roles */
 .turn.has-voices .who {
@@ -531,25 +541,16 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   const app = document.getElementById('app');
   let sessions = [];
   let activeLabel = null;
-  // What the post shows: the short (distilled) turns or the full transcript. Slide steps through the same turns.
-  // pre is the turn-id prefix: #<id>-t4 is transcript turn 4, #<id>-d4 is short turn 4.
-  let src = { turns: [], pre: 't', short: false };
+  // What the post shows: the blog post, or the full transcript, whose turns Slide steps through.
+  let src = { turns: [], blog: false };
 
   // Both turn-marker formats in the repo: "### 3 · **user:**" and "**3. user:**"
   const TURN = /^(?:### (\d+) · \*\*(user|assistant):\*\*|\*\*(\d+)\. (user|assistant):\*\*)[ \t]*$/gm;
 
-  // A distilled file may end with its questions: everything after this marker, one "- <question>? [t4]" per line.
-  const QMARK = '<!-- golden:questions -->';
-
   function parse(path, raw) {
     const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
     const fm = (m && jsyaml.load(m[1])) || {};
-    const [body, qs = ''] = (m ? m[2] : raw).split(QMARK);
-    // the section: a "## Think on it" heading, a short context paragraph, then "- <question>? [t4]" lines
-    const qlines = qs.replace(/<!--[\s\S]*?-->/g, '').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-    const firstQ = qlines.findIndex(l => /^[-*]\s/.test(l));
-    const context = qlines.slice(0, firstQ < 0 ? qlines.length : firstQ).join(' ');
-    const questions = firstQ < 0 ? [] : qlines.slice(firstQ).map(l => l.match(/^[-*]\s+(.+)$/)).filter(Boolean).map(q => q[1].trim());
+    const body = m ? m[2] : raw;
     const turns = [];
     let hit, last = null;
     TURN.lastIndex = 0;
@@ -559,7 +560,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       turns.push(last);
     }
     if (last) last.text = body.slice(last.end);
-    return { path, fm, turns, questions, context, id: fm.id || path.split('/').pop().replace(/\.md$/, '') };
+    return { path, fm, turns, id: fm.id || path.split('/').pop().replace(/\.md$/, '') };
   }
 
   // index.json (written next to the sessions) lists them; the GitHub API listing only works while the repo is public.
@@ -576,7 +577,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     const emb = document.getElementById('sessions');
     if (emb && emb.textContent.trim()) return JSON.parse(emb.textContent).map(f => parse(f.path, f.content));
     const built = await fetch('posts.json').catch(() => null);
-    if (built && built.ok) return (await built.json()).map(p => ({ ...p, turns: null, opt: p.opt || false }));
+    if (built && built.ok) return (await built.json()).map(p => ({ ...p, turns: null, blog: p.blog || false }));
     const paths = await listPaths();
     return Promise.all(paths.map(p => fetch(p).then(r => r.text()).then(content => parse(p, content))));
   }
@@ -589,16 +590,29 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     return s;
   }
 
-  // The distilled conversation: convo-opt/<YYYY-MM>/<id>.md, the same exchange in fewer, tighter turns, derived from
-  // the transcript at convo/<YYYY-MM>/<id>.md. posts.json says which sessions have one (opt: path, or false);
-  // without posts.json the file is probed once.
-  async function distilledOf(s) {
-    if (s.distilled !== undefined) return s.distilled;
-    if (s.opt === false) return (s.distilled = null);
-    const path = s.opt || s.path.replace(/^convo\//, 'convo-opt/');
+  // The blog post: blog/<YYYY-MM>/<id>.md, what the conversation found, derived from the transcript at
+  // convo/<YYYY-MM>/<id>.md. posts.json says which sessions have one (blog: path, or false); without posts.json the
+  // file is probed once.
+  async function postOf(s) {
+    if (s.post !== undefined) return s.post;
+    if (s.blog === false) return (s.post = null);
+    const path = s.blog || s.path.replace(/^convo\//, 'blog/');
     const res = await fetch(path).catch(() => null);
-    const d = res && res.ok ? parse(path, await res.text()) : null;
-    return (s.distilled = d && d.turns.length ? d : null);
+    return (s.post = res && res.ok ? parsePost(await res.text()) : null);
+  }
+
+  // "# title", then **Context:**, **Questions** and its bullets, **Pitch:**, maybe **Caveat:**, then the "## " sections.
+  function parsePost(raw) {
+    const text = raw.replace(/^---\n[\s\S]*?\n---\n?/, '');
+    const at = text.search(/^## /m), intro = at < 0 ? text : text.slice(0, at);
+    const field = k => (intro.match(new RegExp(`^\\*\\*${k}:\\*\\* ([\\s\\S]*?)(?=\\n\\s*\\n|$(?![\\s\\S]))`, 'm')) || [])[1]?.trim() || '';
+    return {
+      title: (intro.match(/^# (.+)$/m) || [])[1] || '',
+      context: field('Context'), pitch: field('Pitch'), caveat: field('Caveat'),
+      questions: [...intro.matchAll(/^- (.+)$/gm)].map(m => m[1].trim()),
+      body: at < 0 ? '' : text.slice(at).trim(),
+      words: text.trim().split(/\s+/).length,
+    };
   }
 
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -686,7 +700,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
           <p class="eyebrow">${esc(month)}</p>
           <ol class="list">${items.map(s => `
             <li class="entry">
-              <h2><a href="#${esc(s.id)}${s.opt ? '/opt' : ''}">${esc(s.fm.title)}</a></h2>
+              <h2><a href="#${esc(s.id)}${s.blog ? '/blog' : ''}">${esc(s.fm.title)}</a></h2>
               <div class="meta">
                 <span>${fmtDate(s.fm.captured)}</span>
                 ${tagsHtml(s.fm.labels)}
@@ -698,11 +712,10 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     document.title = 'smarchone: golden convo';
   }
 
-  function turnHtml(s, t, golden, distilled) {
-    const id = `${s.id}-${distilled ? 'd' : 't'}${t.n}`;
+  function turnHtml(s, t, golden) {
+    const id = `${s.id}-t${t.n}`;
     const roleLabel = t.role === 'user' ? 'You' : 'Agent';
-    const html = formatTurnBody(t.text, t.role === 'user', sessionVoices(s));
-    const body = distilled ? citeLinks(s, html) : html;
+    const body = formatTurnBody(t.text, t.role === 'user', sessionVoices(s));
     const hasVoices = body.includes('class="voice"');
     return `
       <section class="turn ${t.role} ${golden ? 'golden' : ''} ${hasVoices ? 'has-voices' : ''}" id="${id}">
@@ -766,64 +779,32 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     </div>`;
   }
 
-  // [t4], [t4–t7], [t2, t9] in the distilled turns become links into the transcript (#<id>-t4).
-  function citeLinks(s, html) {
-    return html.replace(/\[(t\d+(?:\s*[–-]\s*t?\d+)?(?:\s*,\s*t\d+(?:\s*[–-]\s*t?\d+)?)*)\]/g, (_, list) =>
-      list.split(/\s*,\s*/).map(part => {
-        const n = part.match(/\d+/)[0];
-        return `<a class="cite" href="#${esc(s.id)}-t${n}" title="Open turn ${n} in the transcript">${esc(part.replace(/\s+/g, ''))}</a>`;
-      }).join(' '));
-  }
-
-  const CITE_TAIL = /\s*(\[t\d+(?:\s*[–-]\s*t?\d+)?(?:\s*,\s*t\d+(?:\s*[–-]\s*t?\d+)?)*\])\s*$/;
-
-  // Context and questions open the short version: the reader gets the gist and thinks before any answer shows.
-  function questionsHtml(s) {
-    const d = s.distilled;
-    if (!d.questions.length) return '';
-    return `<section class="q-block" aria-label="Questions to think on">
-      ${d.context ? `<p class="q-context">${marked.parseInline(d.context)}</p>` : ''}
-      <p class="q-label">Questions to think on</p>
-      <ul class="questions">${d.questions.map(q => `<li>${marked.parseInline(q.replace(CITE_TAIL, ''))}</li>`).join('')}</ul>
-    </section>`;
-  }
-
-  function distilledHtml(s) {
-    const d = s.distilled;
-    return `<div class="transcript distilled">
-      <header class="post-intro"><h1>${esc(s.fm.title)}</h1>${tagsHtml(s.fm.labels)}</header>
-      <div class="brief">
-        <div class="brief-top">
-          <span class="brief-badge">Short · ${d.turns.length} of ${s.turns.length} turns</span>
-          <span>~${readMins(d.turns)} min read · ~${readMins(s.turns)} min full</span>
-          ${rolesHtml(s)}
-        </div>
-        ${s.fm.why ? `<p class="brief-why">${esc(s.fm.why)}</p>` : ''}
-        ${questionsHtml(s)}
+  // Blog, in the brain's brief format: title, date, questions, pitch, context, then the sections.
+  function blogHtml(s) {
+    const p = s.post, line = marked.parseInline;
+    // the pitch's first sentence is a shade brighter, so the paragraph has a way in
+    const [, lead, rest = ''] = p.pitch.match(/^([\s\S]+?[.!?])(\s[\s\S]*)?$/) || [null, p.pitch];
+    return `<div class="transcript post">
+      <p class="vtitle">${esc(s.fm.title)}</p>
+      <h1>${line(p.title || esc(s.fm.title))}</h1>
+      <p class="bmeta">${fmtDate(s.fm.captured)} · ~${Math.max(1, Math.round(p.words / 220))} min read</p>
+      <div class="lead-in">
+        <h2>Intro</h2>
+        ${p.questions.length ? `<ul class="questions">${p.questions.map(q => `<li>${line(q)}</li>`).join('')}</ul>` : ''}
+        ${p.pitch ? `<p><span class="lead">${line(lead)}</span>${line(rest)}</p>` : ''}
+        ${p.context ? `<p>${line(p.context)}</p>` : ''}
+        ${p.caveat ? `<p class="caveat">${line(p.caveat)}</p>` : ''}
       </div>
-      ${d.turns.map(t => turnHtml(s, t, false, true)).join('')}
-      <div class="details">
-        <dl class="colophon">
-          <dt>Captured</dt><dd>${fmtDate(s.fm.captured)}</dd>
-          ${d.fm.model ? `<dt>Distilled by</dt><dd>${esc(d.fm.model)}</dd>` : ''}
-          <dt>Derived from</dt><dd><a href="#${esc(s.id)}" title="Open the full transcript">${esc(d.fm.derived_from || s.path)}</a></dd>
-        </dl>
-        <div class="details-right">
-          <a class="agent-link" href="${esc(s.id)}.md" title="Raw markdown for agents">agents: ${esc(s.id)}.md ↗</a>
-          <span>${d.turns.length} turns</span>
-        </div>
-      </div>
-      <div class="end-foot">
-        <a href="#">← All conversations</a>
-        ${FOOT_HTML}
-      </div>
+      <div class="out md">${md(p.body)}</div>
+      <a class="read-full" href="#${esc(s.id)}"><span>Read the full transcript →</span><small>${s.turns.length} turns · ~${readMins(s.turns)} min</small></a>
+      ${colophonHtml(s)}
     </div>`;
   }
 
-  // One control: Short | Full | Slide (Short only when the post has a distilled version).
+  // One control: Blog | Full | Slide (Blog only when the session has a post).
   function modeHtml(s) {
     return `<span class="seg" role="group" aria-label="Read as">
-            ${s.distilled ? '<button data-mode="short">Short</button>' : ''}
+            ${s.post ? '<button data-mode="blog">Blog</button>' : ''}
             <button data-mode="full">Full</button>
             <button data-mode="slide">Slide</button>
             ${seenSlideHint() ? '' : `<div class="try-slide" role="dialog" aria-label="Try Slide mode">
@@ -833,12 +814,12 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
           </span>`;
   }
 
-  const bodyHtml = s => src.short ? distilledHtml(s) : transcriptHtml(s, new Set(s.fm.golden_turns || []));
+  const bodyHtml = s => src.blog ? blogHtml(s) : transcriptHtml(s, new Set(s.fm.golden_turns || []));
 
   function renderPost(s, view) {
-    const short = view === 'short' && !!s.distilled;
-    src = short ? { turns: s.distilled.turns, pre: 'd', short } : { turns: s.turns, pre: 't', short };
-    app.dataset.view = short ? 'short' : 'full';
+    const blog = view === 'blog' && !!s.post;
+    src = { turns: s.turns, blog };
+    app.dataset.view = blog ? 'blog' : 'full';
     document.body.classList.add('reading');
     tocStep = -1;
     app.innerHTML = `
@@ -858,7 +839,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
         <i class="prog"></i>
       </header>
       <div class="layout" data-viewing="normal">
-        ${tocHtml(s, short ? new Set() : new Set(s.fm.golden_turns || []))}
+        ${blog ? blogTocHtml(s) : tocHtml(s, new Set(s.fm.golden_turns || []))}
         <div class="peek" role="tooltip" hidden></div>
         <section class="pane">
           <div class="screen" tabindex="0">${bodyHtml(s)}</div>
@@ -874,6 +855,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
       requestAnimationFrame(() => {
         pending = false;
         if (!app.querySelector('.screen')) return;
+        if (src.blog) { scrollProgress(); markToc(visibleHead()); return; }
         if (slideIdx < 0) { scrollProgress(); markToc(stepOfTurn(s, visibleTurn(s))); }
         markSection(s);
       });
@@ -886,7 +868,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   }
 
   let lastTracked = null;
-  const SUFFIX = { short: '/opt', full: '' };
+  const SUFFIX = { blog: '/blog', full: '' };
   function track(s, view) {
     const path = location.pathname + (s ? '#' + s.id + SUFFIX[view] : '');
     if (path === lastTracked || typeof gtag !== 'function') return;
@@ -910,9 +892,10 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   }
 
   let slideIdx = -1, typing = null;
-  const bare = h => h.replace(/\/(normal|slide|opt)$/, '');
-  // #<id>/opt and #<id>-d4 are the short version; #<id> and #<id>-t4 stay the full transcript, as before.
-  const wantsShort = () => /\/opt$|-d\d+$/.test(location.hash);
+  const bare = h => h.replace(/\/(normal|slide|opt|blog)$/, '');
+  // #<id>/blog is the post; #<id> and #<id>-t4 stay the full transcript. #<id>/opt and #<id>-d4 were links to the
+  // distilled version the site used to show, and open the post.
+  const wantsBlog = () => /\/(blog|opt)$|-d\d+$/.test(location.hash);
   const stepOfTurn = (s, n) => stepsOf(s).findIndex(st => st.some(t => t.n === n));
 
   const stepsOf = () => src.steps || (src.steps = src.turns.reduce((out, t) => {
@@ -926,7 +909,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     const prevDis = slideIdx <= 0 ? 'disabled' : '';
     const nextDis = slideIdx >= steps.length - 1 ? 'disabled' : '';
     return `<div class="transcript stage">
-      ${steps[slideIdx].map(t => turnHtml(s, t, !src.short && (s.fm.golden_turns || []).includes(t.n), src.short)).join('')}
+      ${steps[slideIdx].map(t => turnHtml(s, t, (s.fm.golden_turns || []).includes(t.n))).join('')}
       <div class="slide-nav">
         <button class="btn" type="button" data-step="-1" ${prevDis}>← Previous</button>
         <span class="count">${slideIdx + 1} / ${steps.length}</span>
@@ -969,6 +952,21 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     }).join('')}</ol></nav>`;
   }
 
+  const blogHeads = () => [...app.querySelectorAll('.post h2')];
+
+  function blogTocHtml(s) {
+    const d = document.createElement('div');
+    d.innerHTML = md(s.post.body);
+    return `<nav class="toc" aria-label="Sections"><ol>${['Intro', ...[...d.querySelectorAll('h2')].map(h => h.textContent)].map((h, i) =>
+      `<li><button data-head="${i}" data-peek="${esc(h)}">${esc(h)}</button></li>`).join('')}</ol></nav>`;
+  }
+
+  // The section being read, or -1 above the first one.
+  function visibleHead() {
+    const edge = app.querySelector('.screen').getBoundingClientRect().top + 48;
+    return blogHeads().filter(h => h.getBoundingClientRect().top <= edge).length - 1;
+  }
+
   let peekTimer;
   app.addEventListener('mouseover', e => {
     const b = e.target.closest('.toc button');
@@ -1009,7 +1007,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
   function headsOfStep(s, i) {
     if (slideIdx >= 0) return headsIn(app.querySelector('.stage'));
     return stepsOf(s)[i].filter(t => t.role === 'assistant')
-      .flatMap(t => { const el = document.getElementById(`${s.id}-${src.pre}${t.n}`); return el ? headsIn(el.querySelector('.out')) : []; });
+      .flatMap(t => { const el = document.getElementById(`${s.id}-t${t.n}`); return el ? headsIn(el.querySelector('.out')) : []; });
   }
 
   const topInset = () => (slideIdx >= 0 && app.querySelector('.stage .turn.user')?.offsetHeight) || 0;
@@ -1024,7 +1022,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
 
   function goToStep(s, i) {
     if (slideIdx >= 0) return showSlide(s, i, false, false);
-    const el = document.getElementById(`${s.id}-${src.pre}${stepsOf(s)[i][0].n}`);
+    const el = document.getElementById(`${s.id}-t${stepsOf(s)[i][0].n}`);
     if (!el) return;
     el.scrollIntoView({ block: 'start' });
   }
@@ -1072,7 +1070,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     updateDeck(s);
     const reply = screen.querySelector('.out');
     if (animate && reply) holdReply(reply);
-    history[push ? 'pushState' : 'replaceState'](null, '', '#' + s.id + '-' + src.pre + steps[slideIdx][0].n);
+    history[push ? 'pushState' : 'replaceState'](null, '', '#' + s.id + '-t' + steps[slideIdx][0].n);
     syncView();
   }
 
@@ -1085,8 +1083,8 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     prog?.classList.remove('sliding');
     screen.innerHTML = bodyHtml(s);
     syncView();
-    history.replaceState(null, '', '#' + s.id + '-' + src.pre + n);
-    document.getElementById(s.id + '-' + src.pre + n)?.scrollIntoView({ block: 'start' });
+    history.replaceState(null, '', '#' + s.id + '-t' + n);
+    document.getElementById(s.id + '-t' + n)?.scrollIntoView({ block: 'start' });
     updateDeck(s);
   }
 
@@ -1096,7 +1094,7 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     const turns = [...app.querySelectorAll('.screen .turn')].filter(shown);
     const edge = app.querySelector('.screen').getBoundingClientRect().top + 24;
     const top = turns.find(el => el.getBoundingClientRect().bottom > edge) || turns[turns.length - 1];
-    return top ? +top.id.match(/-[td](\d+)$/)[1] : (src.turns[0]?.n ?? 1);
+    return top ? +top.id.match(/-t(\d+)$/)[1] : (src.turns[0]?.n ?? 1);
   }
 
   function syncView() {
@@ -1138,23 +1136,23 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     const h = bare(location.hash.slice(1));
     const s = h && sessions.find(x => h === x.id || h.startsWith(x.id + '-t') || h.startsWith(x.id + '-d'));
     if (s) {
-      const view = wantsShort() ? 'short' : 'full';
-      if (app.dataset.current !== s.id || s.distilled === undefined) {
-        if (!s.turns || s.distilled === undefined) {
+      const view = wantsBlog() ? 'blog' : 'full';
+      if (app.dataset.current !== s.id || s.post === undefined) {
+        if (!s.turns || s.post === undefined) {
           if (!s.turns) app.innerHTML = '<p class="status-msg">Loading session…</p>';
-          try { await full(s); await distilledOf(s); }
+          try { await full(s); await postOf(s); }
           catch (err) { app.innerHTML = `<p class="status-msg">Couldn't load ${esc(err.message)}. Try reloading.</p>`; app.dataset.current = ''; return; }
           if (bare(location.hash.slice(1)) !== h) return;
         }
       }
-      const shown = view === 'short' && s.distilled ? 'short' : 'full';
+      const shown = view === 'blog' && s.post ? 'blog' : 'full';
       const same = app.dataset.current === s.id && app.dataset.view === shown;
       if (!same) {
         slideIdx = -1; renderPost(s, shown); app.dataset.current = s.id;
         track(s, shown);
       }
       if (slideIdx >= 0) {
-        const m = h.match(/-[td](\d+)$/), i = m ? stepOfTurn(s, +m[1]) : 0;
+        const m = h.match(/-t(\d+)$/), i = m ? stepOfTurn(s, +m[1]) : 0;
         if (i !== slideIdx) showSlide(s, Math.max(0, i), false, !m);
         return;
       }
@@ -1192,8 +1190,8 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
         closeSlideHint(true);
         if (slideIdx < 0) {
           // Slide always steps through the full transcript
-          let n = visibleTurn(s);
-          if (src.short) { renderPost(s, 'full'); n = src.turns[0].n; }
+          let n = src.turns[0].n;
+          if (src.blog) renderPost(s, 'full'); else n = visibleTurn(s);
           showSlide(s, Math.max(0, stepOfTurn(s, n)), true, true);
         }
       } else if (m === app.dataset.view) {
@@ -1206,6 +1204,8 @@ p:has(> .cite:first-child:last-child), p:has(> .cite + .cite) { margin-top: 10px
     }
     const sec = e.target.closest('[data-sec]');
     if (s && sec) { const [i, k] = sec.dataset.sec.split(':').map(Number); goToSection(s, i, k); app.querySelector('.screen').focus({ preventScroll: true }); return; }
+    const head = e.target.closest('[data-head]');
+    if (s && head) { blogHeads()[+head.dataset.head]?.scrollIntoView({ block: 'start' }); app.querySelector('.screen').focus({ preventScroll: true }); return; }
     const go = e.target.closest('[data-goto]');
     if (s && go) { goToStep(s, +go.dataset.goto); app.querySelector('.screen').focus({ preventScroll: true }); return; }
     const stepBtn = e.target.closest('[data-step]');

@@ -4,7 +4,9 @@
 // Fails on a listed path that is missing or has no frontmatter; an unlisted file with broken frontmatter is skipped.
 // It also writes <id>.md next to the output (the same id as the #<id> link): each session's markdown without its frontmatter, a plain URL for agents.
 // A session with a distilled version (convo-opt/<YYYY-MM>/<id>.md: the same conversation in fewer, tighter turns) gets
-// opt: <path>, opened at #<id>/opt, and it is written as <id>.opt.md. It never adds a session: one without a transcript is ignored.
+// opt: <path>, written as <id>.opt.md; the site doesn't show it. It never adds a session: one without a transcript is ignored.
+// A session with a blog post (blog/<YYYY-MM>/<id>.md: what the conversation found, by section) gets blog: <path>, opened
+// at #<id>/blog, and it is written as <id>.blog.md.
 // Usage: node tools/build-posts.mjs [out]   (npm install first, for js-yaml). tools/serve.mjs reuses buildPosts().
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -19,14 +21,16 @@ function post(path) {
   const fm = yaml.load(m[1]) || {};
   if (!fm.title || !fm.captured) throw new Error(`${path}: frontmatter needs title and captured`);
   const meta = Object.fromEntries(KEEP.filter(k => fm[k] != null).map(k => [k, fm[k]]));
-  const opt = optPath(path);
-  return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta, ...(existsSync(opt) && { opt }) };
+  const opt = optPath(path), blog = blogPath(path);
+  return { path, id: fm.id || path.split('/').pop().replace(/\.md$/, ''), fm: meta, ...(existsSync(opt) && { opt }), ...(existsSync(blog) && { blog }) };
 }
 
 // Every convo/<YYYY-MM>/<file>.md in the repo.
 const CONVO = 'convo';
 // The distilled version that sits beside a session: convo/2026-12/x.md -> convo-opt/2026-12/x.md
 export const optPath = path => path.replace(/^convo\//, 'convo-opt/');
+// Its blog post: convo/2026-12/x.md -> blog/2026-12/x.md
+export const blogPath = path => path.replace(/^convo\//, 'blog/');
 function sessionFiles() {
   return readdirSync(CONVO, { withFileTypes: true })
     .filter(d => d.isDirectory() && /^\d{4}-\d{2}$/.test(d.name))
@@ -58,7 +62,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const p of posts) {
     writeFileSync(join(dir, `${p.id}.md`), rawBody(p.path));
     if (p.opt) writeFileSync(join(dir, `${p.id}.opt.md`), rawBody(p.opt));
+    if (p.blog) writeFileSync(join(dir, `${p.id}.blog.md`), rawBody(p.blog));
   }
-  const hidden = posts.filter(p => p.unlisted).length, distilled = posts.filter(p => p.opt).length;
-  console.log(`${out}: ${posts.length - hidden} listed, ${hidden} unlisted sessions, ${distilled} distilled; raw markdown as <id>.md, distilled as <id>.opt.md`);
+  const hidden = posts.filter(p => p.unlisted).length, distilled = posts.filter(p => p.opt).length, blogs = posts.filter(p => p.blog).length;
+  console.log(`${out}: ${posts.length - hidden} listed, ${hidden} unlisted sessions, ${distilled} distilled, ${blogs} blog posts; raw markdown as <id>.md, <id>.opt.md and <id>.blog.md`);
 }
