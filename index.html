@@ -12,13 +12,22 @@
   gtag('js', new Date());
   gtag('config', 'G-ZZCV0RCPVZ', { send_page_view: false });
 </script>
+<script>
+  // Before first paint: the reader's saved theme, else light by day (7:00 to 19:00 on their clock) and dark at night.
+  (function () {
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch { /* storage is off */ }
+    const hour = new Date().getHours();
+    document.documentElement.dataset.theme = saved || (hour >= 7 && hour < 19 ? 'light' : 'dark');
+  })();
+</script>
 <title>smarchone: golden convo</title>
 <style>
 :root {
   --bg: #0c0d10; --panel: #131419; --sunken: #1a1c22;
   --ink: #e8e9ed; --ink-2: #c4c7cf; --ink-3: #7d828e; --line: #23262e;
   --accent: #aab4ff; --accent-ink: #0c0d10; --accent-soft: rgba(170,180,255,.10);
-  --accent-line: rgba(170,180,255,.35);
+  --accent-line: rgba(170,180,255,.35); --accent-hover: rgba(170,180,255,.18);
   --good: #7fd1a0; --good-soft: rgba(127,209,160,.10); --heart: #e06c75;
   --v1: #f0a35e; --v2: #5fc9b8; --v3: #a99cf2; --v4: #e58fb0; --v5: #7fb6f0; --v6: #d7c46a;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25);
@@ -28,6 +37,17 @@
   --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #fafafb; --panel: #ffffff; --sunken: #eff0f4;
+  --ink: #17181c; --ink-2: #3f434d; --ink-3: #636876; --line: #dfe1e7;
+  --accent: #4650c4; --accent-ink: #ffffff; --accent-soft: rgba(70,80,196,.08);
+  --accent-line: rgba(70,80,196,.35); --accent-hover: rgba(70,80,196,.15);
+  --good: #23794a; --good-soft: rgba(35,121,74,.10); --heart: #c93f4b;
+  --v1: #c26a17; --v2: #16877a; --v3: #6d5bd0; --v4: #bd4577; --v5: #2b74bd; --v6: #92780f;
+  --shadow: 0 1px 2px rgb(20 22 40 / .06), 0 4px 16px rgb(20 22 40 / .06);
+  --pop-shadow: 0 16px 40px rgb(20 22 40 / .16);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -82,6 +102,10 @@ body.reading .app-head { padding-right: 18px; }
 .btn.ghost { border-color: transparent; background: transparent; color: var(--ink-3); }
 .btn.ghost:hover { background: var(--sunken); color: var(--ink); }
 .btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+
+/* The icon is the theme a click switches to. */
+.btn.theme { flex: none; padding: 7px; }
+:root[data-theme="light"] .theme .sun, :root:not([data-theme="light"]) .theme .moon { display: none; }
 
 .seg {
   display: inline-flex;
@@ -157,6 +181,7 @@ body.reading .app-head { padding-right: 18px; }
   letter-spacing: -.03em;
   text-wrap: balance;
 }
+.hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .hero em { font-style: normal; color: var(--accent); }
 .install-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; padding: 16px 28px 0; }
 @media (min-width: 1340px) {
@@ -264,7 +289,7 @@ body.reading .app-head { padding-right: 18px; }
   font: inherit; color: var(--accent); background: var(--accent-soft);
   border: 0; border-radius: 6px; cursor: pointer; padding: 3px 9px; font-size: 11.5px;
 }
-.filter-note button:hover { background: rgba(170,180,255,.18); }
+.filter-note button:hover { background: var(--accent-hover); }
 
 .foot {
   display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -502,6 +527,12 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
   body.reading .app-head { padding-right: 8px; }
   .home { width: auto; padding-left: 0; margin-right: 0; font-size: 13.3px; }
   .keyhint { display: none !important; }
+  /* on a phone the name gives way, so the controls always fit */
+  .app-head .home { flex: 0 1 auto; min-width: 0; }
+  .app-head .home > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .head-ctl { gap: 4px; }
+  .seg button { padding: 5px 9px; }
+  .head-ctl .close { padding: 6px 9px; }
   .index-wrap { padding: 28px 16px 48px; }
   .transcript { padding: 16px 16px 48px; }
   .turn { padding: 14px 0; }
@@ -510,7 +541,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol><symbol id="sun" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3.05 3.05l.85.85M12.1 12.1l.85.85M3.05 12.95l.85-.85M12.1 3.9l.85-.85"/></g></symbol><symbol id="moon" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M13.8 9.6A6 6 0 0 1 6.4 2.2a6 6 0 1 0 7.4 7.4z"/></symbol></svg>
 
 <div id="app"></div>
 
@@ -664,6 +695,14 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
 
   const FOOT_HTML = `<footer class="foot">Made with <span class="heart" aria-label="love">♥</span> · <a href="https://github.com/smarchone/skills" target="_blank" rel="noopener"><svg width="13" height="13"><use href="#gh"/></svg>@smarchone/skills</a></footer>`;
 
+  const THEME_HTML = `<button class="btn ghost theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Light / dark theme"><svg class="sun" width="15" height="15"><use href="#sun"/></svg><svg class="moon" width="15" height="15"><use href="#moon"/></svg></button>`;
+
+  function toggleTheme() {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* storage is off: lasts until reload */ }
+  }
+
   function tagsHtml(labels) {
     return `<span class="tags">${(labels || []).map(l =>
       `<button class="tag" data-label="${esc(l)}" aria-pressed="${l === activeLabel}">${esc(l)}</button>`).join('')}</span>`;
@@ -710,7 +749,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
         <span class="install-note">works with Claude &amp; AGY · <a href="https://github.com/smarchone/skills/tree/main/productivity/golden" target="_blank" rel="noopener"><svg width="12" height="12"><use href="#gh"/></svg>/golden</a></span>
       </div>
       <main class="index-wrap">
-        <h1 class="hero">Conversations <em>worth keeping.</em></h1>
+        <div class="hero-row"><h1 class="hero">Conversations <em>worth keeping.</em></h1>${THEME_HTML}</div>
         ${topicsHtml()}
         <div class="list">${filterNote(activeLabel && '#' + activeLabel)}${listHtml()}</div>
         ${FOOT_HTML}
@@ -743,7 +782,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
     peek.innerHTML = s ? `
       <div class="peek-bar">
         <a class="btn ghost" href="#" data-peek-close title="Close (Esc)">✕ Close</a>
-        <a class="btn more" href="#${esc(id)}/blog" title="Open the post page: Blog, Full and Slide">More →</a>
+        <a class="btn more" href="#${esc(id)}" title="Read the full transcript">Transcript →</a>
       </div>
       <article class="transcript post">${postHtml(s)}</article>` : '';
     peek.scrollTop = 0;
@@ -881,6 +920,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
           <span class="keyhint" hidden><span class="k-key">← / →</span><span class="k-tap">tap left · right</span></span>
           <span class="count" hidden></span>
           ${modeHtml(s)}
+          ${THEME_HTML}
           <a class="btn ghost close" href="#" aria-label="Close post" title="Close (Esc)">✕</a>
         </div>
         <i class="prog"></i>
@@ -1139,6 +1179,7 @@ body.reading #app { flex: 1; min-height: 0; display: flex; flex-direction: colum
       });
       return;
     }
+    if (e.target.closest('[data-theme-toggle]')) { toggleTheme(); app.querySelector('.screen')?.focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-peek-close]') && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); closePeek(); return; }
     const tag = e.target.closest('.tag');
     if (tag) {
